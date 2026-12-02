@@ -247,3 +247,17 @@
   .v2-section { padding: 70px 0; }
   .v2-win { padding: 28px; }
 }
+
+/* ── minimal light nav ── */
+.v2-nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 34px;
+}
+.v2-nav-brand {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: 'Instrument Serif', serif; font-size: 24px; color: var(--ink);
+  text-decoration: none;
+}
+.v2-nav-brand svg { width: 22px; height: 22px; }
+.v2-nav-cta { padding: 11px 20px; font-size: 13.5px; }

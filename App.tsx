@@ -36,14 +36,15 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+  const bare = pathname.replace(/\/+$/, '') === '/v2';
   return (
     <div className="min-h-screen flex flex-col antialiased selection:bg-white selection:text-black">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar scrolled={scrolled} />
+      {!bare && <Navbar scrolled={scrolled} />}
       <main id="main-content" tabIndex={-1} className={`flex-grow${editorialRoute(pathname) ? ' q-editorial' : ''}`}>
         {children}
       </main>
-      <Footer />
+      {!bare && <Footer />}
     </div>
   );
 };

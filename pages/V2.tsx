@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Search, FileText, LineChart, Wrench, Eye, RefreshCw } from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
 import { BOOK_CALL_URL, enquireHref } from '../components/ContactCta';
+import { Logo } from '../components/Logo';
 import './V2.css';
 
 const ENGINES = ['ChatGPT', 'Claude', 'Gemini', 'Perplexity', 'Grok'];
@@ -48,6 +49,12 @@ const V2: React.FC = () => {
   return (
     <div className="v2">
       <SEOMeta title="Qlavo V2 concept — not indexed" description="Design concept preview." path="/v2" noindex />
+      <nav className="v2-nav" aria-label="Concept preview">
+        <Link to="/" className="v2-nav-brand"><Logo /> Qlavo</Link>
+        <div className="v2-nav-links">
+          <a href={enquireHref('working with Qlavo')} className="v2-btn v2-nav-cta">Enquire <ArrowUpRight size={13} /></a>
+        </div>
+      </nav>
 
       {/* ── hero ── */}
       <section className="v2-hero">
