@@ -271,6 +271,14 @@
     {
       "source": "/case-studies/rally-corp/",
       "destination": "/case-studies/rally-corp/index.html"
+    },
+    {
+      "source": "/v2",
+      "destination": "/v2/index.html"
+    },
+    {
+      "source": "/v2/",
+      "destination": "/v2/index.html"
     }
   ],
   "redirects": [

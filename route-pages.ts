@@ -70,6 +70,6 @@ export async function preloadRoute(pathname: string): Promise<void> {
 }
 
 export const editorialRoute = (pathname: string): boolean => ![
-  '/', '/about', '/contact', '/partners', '/sample-deliverable',
+  '/', '/about', '/contact', '/partners', '/sample-deliverable', '/v2',
   '/ai-visibility', '/geo-calculator', '/geo-agency-delhi-india', '/hire-geo-agency', '/best-geo-agencies-india',
 ].includes(pathname.replace(/\/+$/, '') || '/');
