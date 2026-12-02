@@ -250,6 +250,9 @@
 
 /* ── minimal light nav ── */
 .v2-nav {
+  /* renders outside .v2 (in the layout header slot), so it re-declares the tokens it uses */
+  --ink: #1a1916;
+  --paper: #fbf9f5;
   position: relative; z-index: 10;
   display: flex; align-items: center; justify-content: space-between;
   padding: 22px 34px; background: #fbf9f5;
