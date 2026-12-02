@@ -6,15 +6,17 @@ interface SEOMetaProps {
   description: string;
   path: string;
   ogImage?: string;
+  noindex?: boolean;
 }
 
-const SEOMeta: React.FC<SEOMetaProps> = ({ title, description, path, ogImage }) => {
+const SEOMeta: React.FC<SEOMetaProps> = ({ title, description, path, ogImage, noindex }) => {
   const url = `https://qlavo.in${path}`;
   const image = ogImage || 'https://qlavo.in/og-qlavo.png';
 
   return (
     <Helmet>
       <title>{title}</title>
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
       <meta property="og:url" content={url} />

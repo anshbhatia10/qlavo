@@ -49,6 +49,7 @@ export const marketingRoutes = [
   ['/review', 'Review'],
   ['/case-studies/smarter-tracks', 'CaseStudySmarterTracks'],
   ['/case-studies/rally-corp', 'CaseStudyRallyCorp'],
+  ['/v2', 'V2'],
 ] as const;
 
 export function pageComponent(name: string): ComponentType {
