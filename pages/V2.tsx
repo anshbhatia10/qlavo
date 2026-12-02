@@ -3,16 +3,18 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Search, FileText, LineChart, Wrench, Eye, RefreshCw } from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
 import { BOOK_CALL_URL, enquireHref } from '../components/ContactCta';
-import { Logo } from '../components/Logo';
 import './V2.css';
 
 const ENGINES = ['ChatGPT', 'Claude', 'Gemini', 'Perplexity', 'Grok'];
 
 /** Rotating typewriter word in the hero headline. */
 const useTypewriter = (words: string[]) => {
-  const [text, setText] = useState('');
+  // initial word renders even with JS disabled (prerendered HTML carries it);
+  // reduced-motion users keep the static first word instead of the loop.
+  const [text, setText] = useState(words[0]);
   useEffect(() => {
-    let word = 0, char = 0, deleting = false, timer: ReturnType<typeof setTimeout>;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let word = 0, char = words[0].length, deleting = true, timer: ReturnType<typeof setTimeout>;
     const tick = () => {
       const w = words[word];
       if (!deleting) {
@@ -33,28 +35,11 @@ const useTypewriter = (words: string[]) => {
   return text;
 };
 
-const Sparkline: React.FC<{ points: number[]; color?: string }> = ({ points, color = '#fff' }) => {
-  const max = Math.max(...points), min = Math.min(...points);
-  const w = 260, h = 56;
-  const pts = points.map((p, i) => `${(i / (points.length - 1)) * w},${h - 6 - ((p - min) / (max - min || 1)) * (h - 12)}`).join(' ');
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
-      <polyline points={pts} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" opacity="0.95" />
-    </svg>
-  );
-};
-
 const V2: React.FC = () => {
   const typed = useTypewriter(ENGINES);
   return (
     <div className="v2">
       <SEOMeta title="Qlavo V2 concept — not indexed" description="Design concept preview." path="/v2" noindex />
-      <nav className="v2-nav" aria-label="Concept preview">
-        <Link to="/" className="v2-nav-brand"><Logo /> Qlavo</Link>
-        <div className="v2-nav-links">
-          <a href={enquireHref('working with Qlavo')} className="v2-btn v2-nav-cta">Enquire <ArrowUpRight size={13} /></a>
-        </div>
-      </nav>
 
       {/* ── hero ── */}
       <section className="v2-hero">
@@ -156,9 +141,12 @@ const V2: React.FC = () => {
               <span className="v2-win-tag">Nonprofit texting · US market</span>
               <div className="v2-win-stat">2 of 50 to 31 of 50 answers in 45 days.</div>
               <div className="v2-win-inner">
-                <span className="lab">Answers naming Rally · weekly fresh-chat runs</span>
-                <div className="num">+29</div>
-                <Sparkline points={[2, 2, 3, 4, 6, 9, 12, 15, 19, 24, 28, 31]} />
+                <span className="lab">Answers naming Rally · baseline vs re-run</span>
+                <div className="num">2 &rarr; 31 <small style={{ fontSize: 18, opacity: .6 }}>of 50</small></div>
+                <div className="v2-twobar" aria-hidden="true">
+                  <span style={{ height: '8%' }} /><span style={{ height: '100%' }} />
+                </div>
+                <div className="v2-twobar-lab"><span>baseline</span><span>re-run</span></div>
               </div>
               <p className="v2-win-quote">&ldquo;I was a bit surprised by how great the results were in such a short time. Job well done!&rdquo;</p>
               <span className="v2-win-who">James Martin, CEO — 10/10 in all seven review categories</span>
@@ -171,7 +159,8 @@ const V2: React.FC = () => {
               <div className="v2-win-inner">
                 <span className="lab">Review score · every category</span>
                 <div className="num">10/10</div>
-                <Sparkline points={[10, 10, 10, 10, 10, 10, 10, 10]} color="#ffd9a8" />
+                <div className="v2-scorechips" aria-hidden="true">{[0,1,2,3,4,5,6].map(i => <span key={i} />)}</div>
+                <div className="v2-twobar-lab"><span>all seven categories</span><span>verbatim review</span></div>
               </div>
               <p className="v2-win-quote">&ldquo;Impressive results in a short amount of time.&rdquo;</p>
               <span className="v2-win-who">Brock Coburn, Founder — review published verbatim</span>
