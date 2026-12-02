@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import V2Nav from './components/V2Nav';
 import { editorialRoute, marketingRoutes, pageComponent } from './route-pages';
 
 /** Runs inside the resolved boundary, never before a lazy page has mounted. */
@@ -41,6 +42,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="min-h-screen flex flex-col antialiased selection:bg-white selection:text-black">
       <a className="skip-link" href="#main-content">Skip to content</a>
       {!bare && <Navbar scrolled={scrolled} />}
+      {bare && <V2Nav />}
       <main id="main-content" tabIndex={-1} className={`flex-grow${editorialRoute(pathname) ? ' q-editorial' : ''}`}>
         {children}
       </main>

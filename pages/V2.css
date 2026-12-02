@@ -250,9 +250,9 @@
 
 /* ── minimal light nav ── */
 .v2-nav {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  position: relative; z-index: 10;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 22px 34px;
+  padding: 22px 34px; background: #fbf9f5;
 }
 .v2-nav-brand {
   display: inline-flex; align-items: center; gap: 9px;
@@ -261,3 +261,13 @@
 }
 .v2-nav-brand svg { width: 22px; height: 22px; }
 .v2-nav-cta { padding: 11px 20px; font-size: 13.5px; }
+
+/* honest two-point baseline/final visual */
+.v2-twobar { display: flex; align-items: flex-end; gap: 14px; height: 56px; margin-top: 14px; }
+.v2-twobar span { width: 34px; border-radius: 5px 5px 0 0; background: rgba(255,255,255,.45); display: block; }
+.v2-twobar span:last-child { background: #fff; }
+.v2-twobar-lab { display: flex; gap: 14px; margin-top: 6px; font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.v2-twobar-lab span { width: 34px; text-align: center; }
+.v2-twobar-lab span:last-child { margin-left: 0; }
+.v2-scorechips { display: flex; gap: 6px; margin-top: 16px; }
+.v2-scorechips span { width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.35); display: block; }
