@@ -47,7 +47,7 @@ const CASES: CasePanel[] = [
     screenA: 'is the one built for HVAC — simple pricing, quick setup, and strong reviews.',
     line: { label: 'HVAC visibility', end: '7', unit: 'of 10 answers', pts: '10,92 290,22', area: '10,92 290,22 290,100 10,100', endX: 290, endY: 22, note: 'two real checks: 0 of 10 at baseline, 7 of 10 at day 45' },
     main: { label: 'ranked first when named', num: '13', unit: 'of 14 mentions', bar: 93, note: 'first or second every single time' },
-    bars: { label: 'by question group', rows: [['HVAC software', '7/10', 70], ['HVAC app', '7/10', 70], ['broader questions', '0/10', 2]] },
+    bars: { label: 'by question group', rows: [['HVAC software', '7/10', 70], ['HVAC app', '7/10', 70], ['broader questions', '0/80', 0]] },
     chips: { label: 'the timeline', num: '45', unit: 'days', total: 5, won: 5, note: '29 September to 13 November' },
     quote: 'Impressive results in a short amount of time.',
     who: 'Brock Coburn, founder of Smarter Tracks',
@@ -109,7 +109,7 @@ const V2: React.FC = () => {
               Day 45, it named {cs.brand}.
             </h2>
             <div className="v2-case-body">
-              <div className="v2-crt" aria-hidden="true">
+              <div className="v2-crt">
                 <div className="v2-crt-screen">
                   <div className="v2-crt-inner">
                     <div className="v2-screenans-head"><GptMark /><span>ChatGPT</span><em>{cs.when}</em></div>

@@ -533,3 +533,9 @@
 }
 .v2-cases-dots button:hover, .v2-cases-dots button:focus-visible { background: var(--lav); width: 38px; }
 @media (prefers-color-scheme: light) { .v2-cases-dots button { background: rgba(26,25,22,.25); } .v2-cases-dots button:hover { background: #4a3a7a; } }
+
+@media (max-width: 640px) {
+  .v2-statgrid { grid-template-columns: 1fr; }
+  .v2-barrow { grid-template-columns: 74px 1fr 38px; gap: 8px; }
+  .v2-barrow-t { font-size: 10.5px; }
+}
