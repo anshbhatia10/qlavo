@@ -444,23 +444,26 @@
 }
 
 /* ── gradient colour transition as the cases section scrolls in ── */
-.v2-cases {
-  background: linear-gradient(180deg, var(--bg) 0%, #1c1626 30%, #251d33 100%);
-  background-size: 100% 100%;
-}
+.v2-cases { background: #251d33; }
 @media (prefers-color-scheme: light) {
-  .v2-cases { background: linear-gradient(180deg, var(--bg) 0%, #e6def0 30%, #ddd1ec 100%); }
+  .v2-cases { background: #ddd1ec; }
+}
+.v2-cases::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(28,22,38,.7) 40%, transparent 100%);
+  opacity: 0;
 }
 @supports (animation-timeline: view()) {
-  .v2-cases {
-    animation: v2-bgsweep linear both;
+  .v2-cases::before {
+    animation: v2-sweepout linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 90%;
+    animation-range: entry 0% entry 95%;
   }
 }
-@keyframes v2-bgsweep {
-  from { background-position: 0 -60vh; }
-  to { background-position: 0 0; }
+@keyframes v2-sweepout {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* ── CSS-drawn retro CRT ── */
@@ -538,4 +541,65 @@
   .v2-statgrid { grid-template-columns: 1fr; }
   .v2-barrow { grid-template-columns: 74px 1fr 38px; gap: 8px; }
   .v2-barrow-t { font-size: 10.5px; }
+}
+
+/* ── fixed CRT with animated content swap ── */
+.v2-crt-inner { animation: v2-screenin .65s cubic-bezier(.22,.9,.3,1) both; }
+@keyframes v2-screenin {
+  0% { opacity: 0; transform: translateY(26px) scale(.96); filter: blur(3px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.v2-cases-h { animation: v2-hswap .5s ease both; }
+@keyframes v2-hswap { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: none; } }
+.v2-statgrid .v2-stat { animation: v2-statin .55s cubic-bezier(.22,.9,.3,1) both; }
+.v2-statgrid .v2-stat:nth-child(1) { animation-delay: .05s; }
+.v2-statgrid .v2-stat:nth-child(2) { animation-delay: .14s; }
+.v2-statgrid .v2-stat:nth-child(3) { animation-delay: .23s; }
+.v2-statgrid .v2-stat:nth-child(4) { animation-delay: .32s; }
+@keyframes v2-statin { 0% { opacity: 0; transform: translateY(20px) scale(.97); } 100% { opacity: 1; transform: none; } }
+.v2-case-foot { animation: v2-hswap .5s ease .25s both; }
+.v2-cases-dots button.on { background: var(--lav); width: 38px; }
+@media (prefers-color-scheme: light) { .v2-cases-dots button.on { background: #4a3a7a; } }
+@media (prefers-reduced-motion: reduce) {
+  .v2-crt-inner, .v2-cases-h, .v2-statgrid .v2-stat, .v2-case-foot { animation: none !important; }
+}
+
+/* ── richer CRT ── */
+.v2-crt { position: relative; }
+.v2-crt-screen {
+  border-radius: 18px 18px 12px 12px;
+  box-shadow: inset 0 4px 10px rgba(0,0,0,.4), inset 0 -1px 0 rgba(255,255,255,.25);
+}
+.v2-crt-inner {
+  border-radius: 14px / 12px;
+  box-shadow: inset 0 0 44px rgba(0,0,0,.85), inset 0 0 6px rgba(120,100,160,.25);
+}
+.v2-crt-inner::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(130% 100% at 50% 0%, rgba(255,255,255,.07) 0%, transparent 45%),
+    radial-gradient(120% 120% at 50% 50%, transparent 62%, rgba(0,0,0,.5) 100%);
+  border-radius: inherit;
+}
+.v2-crt-chin {
+  display: flex; align-items: center; gap: 14px; padding: 4% 2% 1%;
+}
+.v2-crt-badge {
+  font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: .12em;
+  color: #8a7a5c; background: linear-gradient(180deg, #f2ead8, #d5c6ab);
+  border-radius: 4px; padding: 2px 8px; box-shadow: 0 1px 0 #b3a284, inset 0 1px 0 rgba(255,255,255,.6);
+}
+.v2-crt-slots { display: flex; gap: 4px; flex: 1; }
+.v2-crt-slots i { flex: 1; max-width: 34px; height: 3px; border-radius: 2px; background: #b8a98d; box-shadow: inset 0 1px 2px rgba(0,0,0,.35); display: block; }
+.v2-crt-led { width: 8px; height: 8px; border-radius: 50%; background: #7ed67e; box-shadow: 0 0 7px rgba(126,214,126,.8), inset 0 1px 1px rgba(255,255,255,.5); display: block; }
+.v2-crt-neck {
+  width: 56%; height: 14px; margin: 0 auto;
+  background: linear-gradient(180deg, #cfc0a4, #b3a284);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 12px -4px rgba(0,0,0,.35);
+}
+.v2-crt-keys { margin-top: 12px; }
+.v2-crt-keys .space { grid-column: span 4; }
+@media (max-width: 900px) {
+  .v2-crt-keys { grid-template-columns: repeat(12, 1fr); }
 }

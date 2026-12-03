@@ -69,6 +69,8 @@ const useFocusCard = (n: number) => {
 
 const V2: React.FC = () => {
   const focus = useFocusCard(ACARDS.length);
+  const [activeCase, setActiveCase] = React.useState(0);
+  const cs = CASES[activeCase];
   return (
   <div className="v2">
     <SEOMeta title="Qlavo V2 concept — not indexed" description="Design concept preview." path="/v2" noindex />
@@ -99,87 +101,85 @@ const V2: React.FC = () => {
       </div>
     </section>
 
-    {/* ── cases: sideways-scrolling case studies with real data ── */}
+    {/* ── cases: one study at a time, fixed CRT, content swaps with animation ── */}
     <section className="v2-cases" id="cases">
-      <div className="v2-cases-track">
-        {CASES.map((cs) => (
-          <article className="v2-case-panel" key={cs.brand}>
-            <h2 className="v2-cases-h">
-              Day 1, <span className="v2-gpt-inline"><GptMark /> ChatGPT</span> named a rival.<br />
-              Day 45, it named {cs.brand}.
-            </h2>
-            <div className="v2-case-body">
-              <div className="v2-crt">
-                <div className="v2-crt-screen">
-                  <div className="v2-crt-inner">
-                    <div className="v2-screenans-head"><GptMark /><span>ChatGPT</span><em>{cs.when}</em></div>
-                    <span className="v2-screenans-q">{cs.screenQ}</span>
-                    <p className="v2-screenans-a"><span className="you">{cs.brand}</span> {cs.screenA}</p>
-                  </div>
-                </div>
-                <div className="v2-crt-base"><i /><i /><i /></div>
-                <div className="v2-crt-keys">{Array.from({ length: 24 }).map((_, k) => <i key={k} />)}</div>
-              </div>
-              <div className="v2-statgrid">
-                <div className="v2-stat">
-                  <span className="v2-stat-label">{cs.line.label}</span>
-                  <span className="v2-stat-num">{cs.line.end} <small>{cs.line.unit}</small></span>
-                  <svg className="v2-linechart" viewBox="0 0 300 110" role="img" aria-label={cs.line.label}>
-                    {[22, 52, 82].map(y => <line key={y} x1="0" x2="300" y1={y} y2={y} className="v2-grid" />)}
-                    <polygon className="v2-area" points={cs.line.area} />
-                    <polyline className="v2-line" points={cs.line.pts} />
-                    <circle className="v2-dot" cx={cs.line.endX} cy={cs.line.endY} r="5" />
-                    <text x="2" y="106" className="v2-ax">day 1</text>
-                    <text x="252" y="106" className="v2-ax">day 45</text>
-                  </svg>
-                  <span className="v2-stat-note">{cs.line.note}</span>
-                </div>
-                <div className="v2-stat">
-                  <span className="v2-stat-label">{cs.main.label}</span>
-                  <span className="v2-stat-num">{cs.main.num} <small>{cs.main.unit}</small></span>
-                  <span className="v2-stat-bar thick"><i style={{ width: `${cs.main.bar}%` }} /></span>
-                  <span className="v2-stat-note">{cs.main.note}</span>
-                </div>
-                <div className="v2-stat">
-                  <span className="v2-stat-label">{cs.bars.label}</span>
-                  <div className="v2-barrows">
-                    {cs.bars.rows.map(([t, v, pct]) => (
-                      <div className="v2-barrow" key={t}>
-                        <span className="v2-barrow-t">{t}</span>
-                        <span className="v2-barrow-track"><i style={{ width: `${pct}%` }} /></span>
-                        <span className="v2-barrow-v">{v}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="v2-stat">
-                  <span className="v2-stat-label">{cs.chips.label}</span>
-                  <span className="v2-stat-num">{cs.chips.num} <small>{cs.chips.unit}</small></span>
-                  <div className="v2-chips">
-                    {Array.from({ length: cs.chips.total }).map((_, k) => (
-                      <span key={k} className={k < cs.chips.won ? 'won' : ''}>{k < cs.chips.won ? '\u2713' : ''}</span>
-                    ))}
-                  </div>
-                  <span className="v2-stat-note">{cs.chips.note}</span>
-                </div>
+      <div className="v2-wrap">
+        <h2 className="v2-cases-h" key={`h${activeCase}`}>
+          Day 1, <span className="v2-gpt-inline"><GptMark /> ChatGPT</span> named a rival.<br />
+          Day 45, it named {cs.brand}.
+        </h2>
+        <div className="v2-case-body">
+          <div className="v2-crt">
+            <div className="v2-crt-screen">
+              <div className="v2-crt-inner" key={`scr${activeCase}`}>
+                <div className="v2-screenans-head"><GptMark /><span>ChatGPT</span><em>{cs.when}</em></div>
+                <span className="v2-screenans-q">{cs.screenQ}</span>
+                <p className="v2-screenans-a"><span className="you">{cs.brand}</span> {cs.screenA}</p>
               </div>
             </div>
-            <div className="v2-case-foot">
-              <p className="v2-case-review">&ldquo;{cs.quote}&rdquo; <span>— {cs.who}</span></p>
-              <a className="v2-case-link" href={cs.href}>read the full case study <ArrowUpRight /></a>
+            <div className="v2-crt-chin">
+              <span className="v2-crt-badge">QL-88</span>
+              <span className="v2-crt-slots"><i /><i /><i /><i /><i /><i /></span>
+              <span className="v2-crt-led" />
             </div>
-          </article>
-        ))}
-      </div>
-      <div className="v2-cases-dots">
-        {CASES.map((cs, i) => (
-          <button key={cs.brand} type="button" aria-label={`Show ${cs.brand}`}
-            onClick={(e) => {
-              const wrap = e.currentTarget.closest('.v2-cases');
-              const track = wrap && wrap.querySelector('.v2-cases-track');
-              if (track) track.scrollTo({ left: track.clientWidth * i, behavior: 'smooth' });
-            }} />
-        ))}
+            <div className="v2-crt-neck" />
+            <div className="v2-crt-keys">{Array.from({ length: 36 }).map((_, k) => <i key={k} className={k === 28 ? 'space' : ''} />)}</div>
+          </div>
+          <div className="v2-statgrid" key={`st${activeCase}`}>
+            <div className="v2-stat">
+              <span className="v2-stat-label">{cs.line.label}</span>
+              <span className="v2-stat-num">{cs.line.end} <small>{cs.line.unit}</small></span>
+              <svg className="v2-linechart" viewBox="0 0 300 110" role="img" aria-label={cs.line.label}>
+                {[22, 52, 82].map(y => <line key={y} x1="0" x2="300" y1={y} y2={y} className="v2-grid" />)}
+                <polygon className="v2-area" points={cs.line.area} />
+                <polyline className="v2-line" points={cs.line.pts} />
+                <circle className="v2-dot" cx={cs.line.endX} cy={cs.line.endY} r="5" />
+                <text x="2" y="106" className="v2-ax">day 1</text>
+                <text x="252" y="106" className="v2-ax">day 45</text>
+              </svg>
+              <span className="v2-stat-note">{cs.line.note}</span>
+            </div>
+            <div className="v2-stat">
+              <span className="v2-stat-label">{cs.main.label}</span>
+              <span className="v2-stat-num">{cs.main.num} <small>{cs.main.unit}</small></span>
+              <span className="v2-stat-bar thick"><i style={{ width: `${cs.main.bar}%` }} /></span>
+              <span className="v2-stat-note">{cs.main.note}</span>
+            </div>
+            <div className="v2-stat">
+              <span className="v2-stat-label">{cs.bars.label}</span>
+              <div className="v2-barrows">
+                {cs.bars.rows.map(([t, v, pct]) => (
+                  <div className="v2-barrow" key={t}>
+                    <span className="v2-barrow-t">{t}</span>
+                    <span className="v2-barrow-track"><i style={{ width: `${pct}%` }} /></span>
+                    <span className="v2-barrow-v">{v}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="v2-stat">
+              <span className="v2-stat-label">{cs.chips.label}</span>
+              <span className="v2-stat-num">{cs.chips.num} <small>{cs.chips.unit}</small></span>
+              <div className="v2-chips">
+                {Array.from({ length: cs.chips.total }).map((_, k) => (
+                  <span key={k} className={k < cs.chips.won ? 'won' : ''}>{k < cs.chips.won ? '\u2713' : ''}</span>
+                ))}
+              </div>
+              <span className="v2-stat-note">{cs.chips.note}</span>
+            </div>
+          </div>
+        </div>
+        <div className="v2-case-foot" key={`f${activeCase}`}>
+          <p className="v2-case-review">&ldquo;{cs.quote}&rdquo; <span>— {cs.who}</span></p>
+          <a className="v2-case-link" href={cs.href}>read the full case study <ArrowUpRight /></a>
+        </div>
+        <div className="v2-cases-dots">
+          {CASES.map((c, i) => (
+            <button key={c.brand} type="button" aria-label={`Show ${c.brand}`}
+              className={i === activeCase ? 'on' : ''}
+              onClick={() => setActiveCase(i)} />
+          ))}
+        </div>
       </div>
     </section>
 
