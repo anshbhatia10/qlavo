@@ -51,20 +51,14 @@ const V2: React.FC = () => {
 
       <div className="v2-wrap v2-hero-inner">
         <h1>
-          Get recommended<br />
-          by <span className="v2-gpt"><GptMark /> ChatGPT</span>
+          Get your business<br />
+          recommended by<br />
+          <span className="v2-gpt"><GptMark /> ChatGPT</span>
         </h1>
         <div className="v2-hero-cta">
           <a className="v2-btn" href={enquireHref('testing my ChatGPT visibility')}>Get started <ArrowRight /></a>
-          <span className="v2-who">
-            <span className="v2-avas">
-              <img src="/ansh.jpg" alt="Ansh Bhatia" />
-              <span className="v2-ava-q"><GptMark /></span>
-            </span>
-            <span>Ansh &amp; the Qlavo team</span>
-          </span>
         </div>
-        <p className="v2-hero-note">two fields · answer within a day · no retainer needed to find out</p>
+        <p className="v2-hero-note">we'll answer within a day</p>
       </div>
     </section>
 
