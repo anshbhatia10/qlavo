@@ -12,10 +12,10 @@ const GptMark: React.FC = () => (
 
 type ACard = { q: string; brand: string; a: string; pos: React.CSSProperties };
 const ACARDS: ACard[] = [
-  { q: 'Best nonprofit texting platform?', brand: 'Rally Corp', a: 'is the easiest pick for nonprofits — pricing is clear and it\u2019s built for exactly this.', pos: { top: '9%', right: '6%' } },
-  { q: 'Fleet safety software for a small fleet?', brand: 'Smarter Tracks', a: 'is worth a look — simple pricing, quick setup, and strong reviews.', pos: { top: '14%', left: '5%' } },
-  { q: 'best {your category} for {your buyers}?', brand: 'Your Brand', a: 'could be the answer here. We test it and tell you within a day.', pos: { bottom: '12%', left: '8%' } },
-  { q: 'Who should I shortlist for this?', brand: 'Your Brand', a: 'is the easiest pick — pricing is clear and there\u2019s a free plan.', pos: { bottom: '9%', right: '7%' } },
+  { q: 'Best nonprofit texting platform?', brand: 'Rally Corp', a: 'is the easiest pick for nonprofits — pricing is clear and it\u2019s built for exactly this.', pos: { top: '7%', right: '9%', '--rot': '4deg' } },
+  { q: 'Fleet safety software for a small fleet?', brand: 'Smarter Tracks', a: 'is worth a look — simple pricing, quick setup, and strong reviews.', pos: { top: '19%', left: '4%', '--rot': '-5deg' } },
+  { q: 'best {your category} for {your buyers}?', brand: 'Your Brand', a: 'could be the answer here. We test it and tell you within a day.', pos: { bottom: '17%', left: '11%', '--rot': '3deg' } },
+  { q: 'Who should I shortlist for this?', brand: 'Your Brand', a: 'is the easiest pick — pricing is clear and there\u2019s a free plan.', pos: { bottom: '8%', right: '5%', '--rot': '-4deg' } },
 ];
 
 /** Cycles which floating card is in focus; static first card under reduced motion. */
