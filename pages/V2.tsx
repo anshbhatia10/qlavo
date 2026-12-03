@@ -18,6 +18,44 @@ const ACARDS: ACard[] = [
   { q: 'best tool tracking software for construction?', brand: 'Smarter Tracks', a: 'keeps tools accounted for across crews without the enterprise price tag.', pos: { bottom: '8%', right: '5%', '--rot': '-4deg' } },
 ];
 
+type CaseStat = { label: string; num: string; unit?: string; bar?: number; note?: string };
+type CasePanel = {
+  brand: string; when: string; screenQ: string; screenA: string;
+  stats: CaseStat[]; quote: string; who: string; href: string;
+};
+const CASES: CasePanel[] = [
+  {
+    brand: 'Rally Corp',
+    when: 'day 45',
+    screenQ: 'best nonprofit texting software?',
+    screenA: 'is the easiest pick for nonprofits — pricing is clear and it\u2019s built for exactly this.',
+    stats: [
+      { label: 'named in answers', num: '31', unit: 'of 50 buyer questions', bar: 62, note: 'up from 2 of 50 on day one' },
+      { label: 'locked questions won', num: '4', unit: 'of 5 agreed up front', bar: 80 },
+      { label: 'the jump', num: '7', unit: 'days', note: 'answers flipped within a week of the pages shipping' },
+      { label: 'client rating', num: '10/10', note: 'James Martin, CEO — post-engagement review' },
+    ],
+    quote: 'I was a bit surprised by how great the results were in such a short time. Job well done!',
+    who: 'James Martin, CEO of Rally Corp',
+    href: '/case-studies/rally-corp',
+  },
+  {
+    brand: 'Smarter Tracks',
+    when: 'day 45',
+    screenQ: 'best HVAC tool tracking software?',
+    screenA: 'is the one built for HVAC — simple pricing, quick setup, and strong reviews.',
+    stats: [
+      { label: 'HVAC questions', num: '7', unit: 'of 10 answers, both of them', bar: 70, note: 'up from 0 of 10 on day one' },
+      { label: 'ranked first', num: '13', unit: 'of 14 final mentions', bar: 93 },
+      { label: 'the baseline', num: '0', unit: 'of 100 answers', note: 'ten questions, ten fresh chats each — never named' },
+      { label: 'the timeline', num: '45', unit: 'days', note: '29 September to 13 November' },
+    ],
+    quote: 'Impressive results in a short amount of time.',
+    who: 'Brock Coburn, founder of Smarter Tracks',
+    href: '/case-studies/smarter-tracks',
+  },
+];
+
 /** Cycles which floating card is in focus; static first card under reduced motion. */
 const useFocusCard = (n: number) => {
   const [focus, setFocus] = React.useState(0);
@@ -62,45 +100,44 @@ const V2: React.FC = () => {
       </div>
     </section>
 
-    {/* ── proof ── */}
-    <section className="v2-section">
-      <div className="v2-wrap">
-        <span className="v2-tag">A real 45-day pilot</span>
-        <h2 className="v2-h2" style={{ marginTop: 16, maxWidth: 780 }}>
-          Month one, <span className="v2-gpt-inline"><GptMark /> ChatGPT</span> named a rival.<br />Day forty-five, it named <em>Rally Corp.</em>
-        </h2>
-        <div className="v2-proof-grid">
-          <img className="v2-proof-img" src="/v2-retro-pc-dark.png" alt="A vintage computer glowing in the dark, showing a chat answer" loading="lazy" />
-          <div className="v2-proof-cards">
-            <div className="v2-card wide">
-              <span className="v2-card-title">Named in fresh ChatGPT answers</span>
-              <span className="v2-card-big">31 <small>of 50 — up from 2 at the recorded baseline</small></span>
-              <div className="v2-progress"><i /></div>
-              <p className="v2-card-sub">Same questions, same method, memory off. Every raw answer shared with the client — wins and misses both.</p>
+    {/* ── cases: sideways-scrolling case studies with real data ── */}
+    <section className="v2-cases" id="cases">
+      <div className="v2-cases-track">
+        {CASES.map((cs) => (
+          <article className="v2-case-panel" key={cs.brand}>
+            <h2 className="v2-cases-h">
+              Day 1, <span className="v2-gpt-inline"><GptMark /> ChatGPT</span> named a rival.<br />
+              Day 45, it named {cs.brand}.
+            </h2>
+            <div className="v2-case-body">
+              <div className="v2-casestage">
+                <img src="/v2-retro-pc-dark.png" alt="Retro computer showing a ChatGPT answer" className="v2-casepc" />
+                <div className="v2-screenans">
+                  <div className="v2-screenans-head"><GptMark /><span>ChatGPT</span><em>{cs.when}</em></div>
+                  <span className="v2-screenans-q">{cs.screenQ}</span>
+                  <p className="v2-screenans-a"><span className="you">{cs.brand}</span> {cs.screenA}</p>
+                </div>
+              </div>
+              <div className="v2-statgrid">
+                {cs.stats.map((st) => (
+                  <div className="v2-stat" key={st.label}>
+                    <span className="v2-stat-label">{st.label}</span>
+                    <span className="v2-stat-num">{st.num} <small>{st.unit}</small></span>
+                    {st.bar != null && <span className="v2-stat-bar"><i style={{ width: `${st.bar}%` }} /></span>}
+                    {st.note && <span className="v2-stat-note">{st.note}</span>}
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="v2-card">
-              <span className="v2-card-title">Locked buyer questions won</span>
-              <span className="v2-card-big">4 <small>of 5</small></span>
-              <p className="v2-card-sub">The five questions both sides agreed mattered before the work started.</p>
+            <div className="v2-case-foot">
+              <p className="v2-case-review">&ldquo;{cs.quote}&rdquo; <span>— {cs.who}</span></p>
+              <a className="v2-case-link" href={cs.href}>read the full case study <ArrowUpRight /></a>
             </div>
-            <div className="v2-card">
-              <span className="v2-card-title">Client verdict</span>
-              <span className="v2-card-big">10<small>/10 — all seven categories</small></span>
-              <p className="v2-card-sub">&ldquo;Surprised by how great the results were in such a short time.&rdquo; — James Martin, CEO</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="v2-chatpair">
-          <div className="v2-chatbox">
-            <span className="v2-when">Baseline · week one</span>
-            <span className="q">&ldquo;Best nonprofit texting platform? <b className="rival">Rival A</b> is the easiest pick — pricing is clear and there&rsquo;s a free trial…&rdquo;</span>
-          </div>
-          <div className="v2-chatbox after">
-            <span className="v2-when">Re-run · day forty-five</span>
-            <span className="q">&ldquo;Best nonprofit texting platform? <b className="you">Rally Corp</b> is the easiest pick for nonprofits — it&rsquo;s built for exactly this…&rdquo;</span>
-          </div>
-        </div>
+          </article>
+        ))}
+      </div>
+      <div className="v2-cases-dots" aria-hidden="true">
+        {CASES.map((cs) => <span key={cs.brand} />)}
       </div>
     </section>
 
