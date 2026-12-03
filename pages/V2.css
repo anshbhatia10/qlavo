@@ -123,10 +123,11 @@
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px 34px; background: var(--bg);
   transform: translateY(-102%);
-  transition: transform .35s ease;
+  visibility: hidden;
+  transition: transform .35s ease, visibility 0s .35s;
   border-bottom: 1px solid var(--line);
 }
-.v2-nav.shown { transform: translateY(0); }
+.v2-nav.shown { transform: translateY(0); visibility: visible; transition: transform .35s ease; }
 .v2-nav-brand {
   display: inline-flex; align-items: center; gap: 9px;
   font-family: 'Fraunces', Georgia, serif; font-size: 25px; font-weight: 500;
@@ -325,8 +326,8 @@
 .v2-final h2 .dim { color: var(--final-dim); display: block; }
 .v2-final h2 .lit { color: #f1ece4; display: block; }
 .v2-finalmock { max-width: 620px; margin: 0 auto; text-align: left; background: var(--final-card); border: 1px solid var(--final-line); border-radius: 24px; padding: 26px; box-shadow: 0 40px 90px -30px var(--shadow); }
-.v2-finalmock-q { display: inline-block; background: var(--mock-q); border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #f1ece4; }
-.v2-finalmock-a { font-size: 14px; line-height: 1.6; color: var(--mock-a); margin: 0 0 22px; }
+.v2-finalmock-q { display: inline-block; background: #38322e; border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #f1ece4; }
+.v2-finalmock-a { font-size: 14px; line-height: 1.6; color: #b7b0a3; margin: 0 0 22px; }
 .v2-finalmock-a .you { background: var(--lav); color: #1a1916; font-weight: 600; border-radius: 6px; padding: 1px 7px; }
 .v2-finalmock-input { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: var(--final-input); border: 1px solid var(--final-line); border-radius: 999px; padding: 8px 8px 8px 22px; }
 .v2-finalmock-input span { font-size: 13.5px; color: var(--mute); font-family: Inter, sans-serif; }
@@ -347,4 +348,10 @@
   .v2-float { display: none; }
   .v2-section { padding: 70px 0; }
   .v2-win { padding: 28px; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .v2-acard.q2, .v2-acard.q3 { display: none; }
+  .v2-acard { width: 200px; }
+  .v2-hero h1 { font-size: clamp(38px, 6vw, 64px); }
 }
