@@ -343,8 +343,11 @@
   .v2-steps::before { left: 5px; }
   .v2-step::after { left: 5px; }
   .v2-feat-grid { grid-template-columns: 1fr; }
-  .v2-acard { width: 210px; padding: 12px 14px; }
+  .v2-acard { width: 168px; padding: 10px 12px; }
+  .v2-acard.q1 { top: 3% !important; right: 2% !important; }
+  .v2-acard.q2 { top: auto !important; bottom: 3% !important; left: 2% !important; }
   .v2-acard.q3, .v2-acard.q4 { display: none; }
+  .v2-acard.focus { transform: scale(1) rotate(var(--rot, 0deg)); }
   .v2-float { display: none; }
   .v2-section { padding: 70px 0; }
   .v2-win { padding: 28px; }
@@ -602,4 +605,10 @@
 .v2-crt-keys .space { grid-column: span 4; }
 @media (max-width: 900px) {
   .v2-crt-keys { grid-template-columns: repeat(12, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .v2-acard-q { font-size: 11px; padding: 5px 8px; }
+  .v2-acard-a { font-size: 11px; }
+  .v2-acard-head { margin-bottom: 7px; }
 }
