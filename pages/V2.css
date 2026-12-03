@@ -441,6 +441,95 @@
 @media (max-width: 900px) {
   .v2-case-body { grid-template-columns: 1fr; gap: 34px; }
   .v2-cases { padding: 70px 0 60px; }
-  .v2-screenans { width: 60%; padding: 9px 11px; }
-  .v2-screenans-a, .v2-screenans-q { font-size: 10px; }
 }
+
+/* ── gradient colour transition as the cases section scrolls in ── */
+.v2-cases {
+  background: linear-gradient(180deg, var(--bg) 0%, #1c1626 30%, #251d33 100%);
+  background-size: 100% 100%;
+}
+@media (prefers-color-scheme: light) {
+  .v2-cases { background: linear-gradient(180deg, var(--bg) 0%, #e6def0 30%, #ddd1ec 100%); }
+}
+@supports (animation-timeline: view()) {
+  .v2-cases {
+    animation: v2-bgsweep linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+}
+@keyframes v2-bgsweep {
+  from { background-position: 0 -60vh; }
+  to { background-position: 0 0; }
+}
+
+/* ── CSS-drawn retro CRT ── */
+.v2-crt {
+  background: linear-gradient(160deg, #efe6d3 0%, #ded1b8 60%, #cfc0a4 100%);
+  border-radius: 26px; padding: 5.5% 6% 4%;
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.5);
+  max-width: 470px;
+}
+.v2-crt-screen {
+  background: linear-gradient(170deg, #b8a98d, #a2937a);
+  border-radius: 16px; padding: 4.5%;
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.35);
+}
+.v2-crt-inner {
+  background: radial-gradient(120% 120% at 50% 40%, #2a2433 0%, #17131d 75%);
+  border-radius: 10px; padding: 7% 6.5%;
+  box-shadow: inset 0 0 34px rgba(0,0,0,.8);
+  position: relative; overflow: hidden; min-height: 150px;
+}
+.v2-crt-inner::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 3px);
+}
+.v2-crt-base { display: flex; gap: 8px; justify-content: center; padding: 4.5% 0 3%; }
+.v2-crt-base i { width: 9px; height: 9px; border-radius: 50%; background: #b3a284; box-shadow: inset 0 1px 2px rgba(0,0,0,.3); display: block; }
+.v2-crt-keys { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; }
+.v2-crt-keys i { height: 12px; border-radius: 3px; background: linear-gradient(180deg, #f2ead8, #d5c6ab); box-shadow: 0 2px 0 #b3a284; display: block; }
+
+/* ── stat card visualizations ── */
+.v2-linechart { width: 100%; margin-top: 16px; display: block; }
+.v2-grid { stroke: rgba(255,255,255,.09); stroke-width: 1; }
+.v2-area { fill: rgba(187,169,232,.16); }
+.v2-line { fill: none; stroke: var(--lav); stroke-width: 2.5; stroke-linecap: round; }
+.v2-dot { fill: var(--lav); stroke: #251d33; stroke-width: 2; }
+.v2-ax { fill: #8d8699; font-size: 9px; font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
+.v2-stat-bar.thick { height: 9px; border-radius: 5px; }
+.v2-barrows { display: grid; gap: 13px; margin-top: 18px; }
+.v2-barrow { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; gap: 10px; }
+.v2-barrow-t { font-size: 11.5px; color: #cfc8bb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v2-barrow-track { height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; display: block; }
+.v2-barrow-track i { display: block; height: 100%; border-radius: 4px; background: var(--lav); }
+.v2-barrow-v { font-family: 'Space Mono', monospace; font-size: 11px; color: #f1ece4; text-align: right; }
+.v2-chips { display: flex; gap: 6px; margin-top: 16px; }
+.v2-chips span {
+  width: 26px; height: 26px; border-radius: 7px; background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center; font-size: 13px; color: #1a1916;
+}
+.v2-chips span.won { background: var(--lav); font-weight: 700; }
+@media (prefers-color-scheme: light) {
+  .v2-grid { stroke: rgba(26,25,22,.1); }
+  .v2-dot { stroke: #ddd1ec; }
+  .v2-ax { fill: #6f6a5f; }
+  .v2-barrow-t { color: #4a463e; }
+  .v2-barrow-track { background: #e7dff2; }
+  .v2-barrow-v { color: #1a1916; }
+  .v2-chips span { background: #e7dff2; }
+  .v2-chips span.won { background: var(--lav); color: #1a1916; }
+}
+
+/* light-mode contrast fixes for the case footer */
+@media (prefers-color-scheme: light) {
+  .v2-case-review { color: #37332c; }
+  .v2-case-review span { color: #6f6a5f; }
+  .v2-case-link { color: #4a3a7a; }
+}
+.v2-cases-dots button {
+  width: 26px; height: 5px; border-radius: 3px; border: 0; padding: 0; cursor: pointer;
+  background: rgba(255,255,255,.25); transition: background .2s ease, width .2s ease;
+}
+.v2-cases-dots button:hover, .v2-cases-dots button:focus-visible { background: var(--lav); width: 38px; }
+@media (prefers-color-scheme: light) { .v2-cases-dots button { background: rgba(26,25,22,.25); } .v2-cases-dots button:hover { background: #4a3a7a; } }

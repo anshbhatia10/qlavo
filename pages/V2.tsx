@@ -18,10 +18,13 @@ const ACARDS: ACard[] = [
   { q: 'best tool tracking software for construction?', brand: 'Smarter Tracks', a: 'keeps tools accounted for across crews without the enterprise price tag.', pos: { bottom: '8%', right: '5%', '--rot': '-4deg' } },
 ];
 
-type CaseStat = { label: string; num: string; unit?: string; bar?: number; note?: string };
 type CasePanel = {
   brand: string; when: string; screenQ: string; screenA: string;
-  stats: CaseStat[]; quote: string; who: string; href: string;
+  line: { label: string; end: string; unit: string; pts: string; area: string; endX: number; endY: number; note: string };
+  main: { label: string; num: string; unit: string; bar: number; note: string };
+  bars: { label: string; rows: [string, string, number][] };
+  chips: { label: string; num: string; unit: string; total: number; won: number; note: string };
+  quote: string; who: string; href: string;
 };
 const CASES: CasePanel[] = [
   {
@@ -29,12 +32,10 @@ const CASES: CasePanel[] = [
     when: 'day 45',
     screenQ: 'best nonprofit texting software?',
     screenA: 'is the easiest pick for nonprofits — pricing is clear and it\u2019s built for exactly this.',
-    stats: [
-      { label: 'named in answers', num: '31', unit: 'of 50 buyer questions', bar: 62, note: 'up from 2 of 50 on day one' },
-      { label: 'locked questions won', num: '4', unit: 'of 5 agreed up front', bar: 80 },
-      { label: 'the jump', num: '7', unit: 'days', note: 'answers flipped within a week of the pages shipping' },
-      { label: 'client rating', num: '10/10', note: 'James Martin, CEO — post-engagement review' },
-    ],
+    line: { label: 'visibility over the pilot', end: '31', unit: 'of 50 answers', pts: '10,88 290,18', area: '10,88 290,18 290,100 10,100', endX: 290, endY: 18, note: 'two real checks: 2 of 50 on day one, 31 of 50 on day 45' },
+    main: { label: 'share of buyer questions', num: '62%', unit: 'coverage', bar: 62, note: 'up from 4% before the engagement' },
+    bars: { label: 'locked questions', rows: [['won', '4', 80], ['still open', '1', 20]] },
+    chips: { label: 'the jump', num: '7', unit: 'days', total: 5, won: 4, note: 'answers flipped within a week of the pages shipping' },
     quote: 'I was a bit surprised by how great the results were in such a short time. Job well done!',
     who: 'James Martin, CEO of Rally Corp',
     href: '/case-studies/rally-corp',
@@ -44,12 +45,10 @@ const CASES: CasePanel[] = [
     when: 'day 45',
     screenQ: 'best HVAC tool tracking software?',
     screenA: 'is the one built for HVAC — simple pricing, quick setup, and strong reviews.',
-    stats: [
-      { label: 'HVAC questions', num: '7', unit: 'of 10 answers, both of them', bar: 70, note: 'up from 0 of 10 on day one' },
-      { label: 'ranked first', num: '13', unit: 'of 14 final mentions', bar: 93 },
-      { label: 'the baseline', num: '0', unit: 'of 100 answers', note: 'ten questions, ten fresh chats each — never named' },
-      { label: 'the timeline', num: '45', unit: 'days', note: '29 September to 13 November' },
-    ],
+    line: { label: 'HVAC visibility', end: '7', unit: 'of 10 answers', pts: '10,92 290,22', area: '10,92 290,22 290,100 10,100', endX: 290, endY: 22, note: 'two real checks: 0 of 10 at baseline, 7 of 10 at day 45' },
+    main: { label: 'ranked first when named', num: '13', unit: 'of 14 mentions', bar: 93, note: 'first or second every single time' },
+    bars: { label: 'by question group', rows: [['HVAC software', '7/10', 70], ['HVAC app', '7/10', 70], ['broader questions', '0/10', 2]] },
+    chips: { label: 'the timeline', num: '45', unit: 'days', total: 5, won: 5, note: '29 September to 13 November' },
     quote: 'Impressive results in a short amount of time.',
     who: 'Brock Coburn, founder of Smarter Tracks',
     href: '/case-studies/smarter-tracks',
@@ -110,23 +109,59 @@ const V2: React.FC = () => {
               Day 45, it named {cs.brand}.
             </h2>
             <div className="v2-case-body">
-              <div className="v2-casestage">
-                <img src="/v2-retro-pc-dark.png" alt="Retro computer showing a ChatGPT answer" className="v2-casepc" />
-                <div className="v2-screenans">
-                  <div className="v2-screenans-head"><GptMark /><span>ChatGPT</span><em>{cs.when}</em></div>
-                  <span className="v2-screenans-q">{cs.screenQ}</span>
-                  <p className="v2-screenans-a"><span className="you">{cs.brand}</span> {cs.screenA}</p>
+              <div className="v2-crt" aria-hidden="true">
+                <div className="v2-crt-screen">
+                  <div className="v2-crt-inner">
+                    <div className="v2-screenans-head"><GptMark /><span>ChatGPT</span><em>{cs.when}</em></div>
+                    <span className="v2-screenans-q">{cs.screenQ}</span>
+                    <p className="v2-screenans-a"><span className="you">{cs.brand}</span> {cs.screenA}</p>
+                  </div>
                 </div>
+                <div className="v2-crt-base"><i /><i /><i /></div>
+                <div className="v2-crt-keys">{Array.from({ length: 24 }).map((_, k) => <i key={k} />)}</div>
               </div>
               <div className="v2-statgrid">
-                {cs.stats.map((st) => (
-                  <div className="v2-stat" key={st.label}>
-                    <span className="v2-stat-label">{st.label}</span>
-                    <span className="v2-stat-num">{st.num} <small>{st.unit}</small></span>
-                    {st.bar != null && <span className="v2-stat-bar"><i style={{ width: `${st.bar}%` }} /></span>}
-                    {st.note && <span className="v2-stat-note">{st.note}</span>}
+                <div className="v2-stat">
+                  <span className="v2-stat-label">{cs.line.label}</span>
+                  <span className="v2-stat-num">{cs.line.end} <small>{cs.line.unit}</small></span>
+                  <svg className="v2-linechart" viewBox="0 0 300 110" role="img" aria-label={cs.line.label}>
+                    {[22, 52, 82].map(y => <line key={y} x1="0" x2="300" y1={y} y2={y} className="v2-grid" />)}
+                    <polygon className="v2-area" points={cs.line.area} />
+                    <polyline className="v2-line" points={cs.line.pts} />
+                    <circle className="v2-dot" cx={cs.line.endX} cy={cs.line.endY} r="5" />
+                    <text x="2" y="106" className="v2-ax">day 1</text>
+                    <text x="252" y="106" className="v2-ax">day 45</text>
+                  </svg>
+                  <span className="v2-stat-note">{cs.line.note}</span>
+                </div>
+                <div className="v2-stat">
+                  <span className="v2-stat-label">{cs.main.label}</span>
+                  <span className="v2-stat-num">{cs.main.num} <small>{cs.main.unit}</small></span>
+                  <span className="v2-stat-bar thick"><i style={{ width: `${cs.main.bar}%` }} /></span>
+                  <span className="v2-stat-note">{cs.main.note}</span>
+                </div>
+                <div className="v2-stat">
+                  <span className="v2-stat-label">{cs.bars.label}</span>
+                  <div className="v2-barrows">
+                    {cs.bars.rows.map(([t, v, pct]) => (
+                      <div className="v2-barrow" key={t}>
+                        <span className="v2-barrow-t">{t}</span>
+                        <span className="v2-barrow-track"><i style={{ width: `${pct}%` }} /></span>
+                        <span className="v2-barrow-v">{v}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
+                <div className="v2-stat">
+                  <span className="v2-stat-label">{cs.chips.label}</span>
+                  <span className="v2-stat-num">{cs.chips.num} <small>{cs.chips.unit}</small></span>
+                  <div className="v2-chips">
+                    {Array.from({ length: cs.chips.total }).map((_, k) => (
+                      <span key={k} className={k < cs.chips.won ? 'won' : ''}>{k < cs.chips.won ? '\u2713' : ''}</span>
+                    ))}
+                  </div>
+                  <span className="v2-stat-note">{cs.chips.note}</span>
+                </div>
               </div>
             </div>
             <div className="v2-case-foot">
@@ -136,8 +171,15 @@ const V2: React.FC = () => {
           </article>
         ))}
       </div>
-      <div className="v2-cases-dots" aria-hidden="true">
-        {CASES.map((cs) => <span key={cs.brand} />)}
+      <div className="v2-cases-dots">
+        {CASES.map((cs, i) => (
+          <button key={cs.brand} type="button" aria-label={`Show ${cs.brand}`}
+            onClick={(e) => {
+              const wrap = e.currentTarget.closest('.v2-cases');
+              const track = wrap && wrap.querySelector('.v2-cases-track');
+              if (track) track.scrollTo({ left: track.clientWidth * i, behavior: 'smooth' });
+            }} />
+        ))}
       </div>
     </section>
 
