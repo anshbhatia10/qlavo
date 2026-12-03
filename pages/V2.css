@@ -23,7 +23,6 @@
   overflow: hidden;
 }
 .v2 *, .v2 *::before, .v2 *::after { box-sizing: border-box; }
-.v2 a { color: inherit; }
 .v2-wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; position: relative; }
 
 /* ── white pill button ── */
