@@ -343,9 +343,9 @@
   .v2-steps::before { left: 5px; }
   .v2-step::after { left: 5px; }
   .v2-feat-grid { grid-template-columns: 1fr; }
-  .v2-acard { width: 168px; padding: 10px 12px; }
-  .v2-acard.q1 { top: 3% !important; right: 2% !important; }
-  .v2-acard.q2 { top: auto !important; bottom: 3% !important; left: 2% !important; }
+  .v2-acard { width: 150px; padding: 9px 11px; }
+  .v2-acard.q1 { top: 1.5% !important; right: 1.5% !important; left: auto !important; }
+  .v2-acard.q2 { top: auto !important; bottom: 1.5% !important; left: 1.5% !important; right: auto !important; }
   .v2-acard.q3, .v2-acard.q4 { display: none; }
   .v2-acard.focus { transform: scale(1) rotate(var(--rot, 0deg)); }
   .v2-float { display: none; }
@@ -611,4 +611,10 @@
   .v2-acard-q { font-size: 11px; padding: 5px 8px; }
   .v2-acard-a { font-size: 11px; }
   .v2-acard-head { margin-bottom: 7px; }
+}
+
+@media (max-width: 900px) {
+  .v2-hero-inner { padding: 128px 0; }
+  .v2-acard-q { font-size: 10px; padding: 4px 7px; }
+  .v2-acard-a { font-size: 10px; line-height: 1.45; }
 }
