@@ -351,7 +351,7 @@
 }
 
 @media (max-height: 560px) and (orientation: landscape) {
-  .v2-acard.q2, .v2-acard.q3 { display: none; }
+  .v2-acard.q3, .v2-acard.q4 { display: none; }
   .v2-acard { width: 200px; }
   .v2-hero h1 { font-size: clamp(38px, 6vw, 64px); }
 }

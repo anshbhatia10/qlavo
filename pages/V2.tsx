@@ -23,7 +23,8 @@ const useFocusCard = (n: number) => {
   const [focus, setFocus] = React.useState(0);
   React.useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setFocus(f => (f + 1) % n), 3200);
+    const few = () => window.matchMedia('(max-width: 900px), (max-height: 560px) and (orientation: landscape)').matches;
+    const t = setInterval(() => setFocus(f => (f + 1) % (few() ? 2 : n)), 3200);
     return () => clearInterval(t);
   }, [n]);
   return focus;
