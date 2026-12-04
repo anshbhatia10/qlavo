@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createServer} from 'vite';
 import {load} from 'cheerio';
 import fs from 'node:fs';
-const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'});after(()=>vite.close());
+const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',ssr:{noExternal:['react-helmet-async','react-router-dom','lucide-react']},logLevel:'error'});after(()=>vite.close());
 const React=(await import('react')).default;
 const {renderToString}=await import('react-dom/server');
 const {HelmetProvider}=await import('react-helmet-async');HelmetProvider.canUseDOM=false;

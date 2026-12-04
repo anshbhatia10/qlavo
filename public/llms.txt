@@ -16,6 +16,10 @@ White-label GEO is a service offered by Qlavo, not a separate business or an exc
 
 ## Primary pages
 - [GEO agency](https://qlavo.in/)
+- [ChatGPT visibility audit](https://qlavo.in/chatgpt-visibility-audit)
+- [Startup ChatGPT visibility](https://qlavo.in/chatgpt-visibility-for-startups)
+- [Get cited in ChatGPT](https://qlavo.in/get-cited-in-chatgpt)
+- [Get recommended by ChatGPT](https://qlavo.in/get-recommended-by-chatgpt)
 - [Contact](https://qlavo.in/contact)
 - [Terms of engagement](https://qlavo.in/terms)
 - [White-label GEO for agencies](https://qlavo.in/partners)

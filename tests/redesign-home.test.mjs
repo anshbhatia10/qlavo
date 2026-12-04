@@ -2,7 +2,7 @@ import { after, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
 import { load } from 'cheerio';
-const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',logLevel:'error'});
+const vite=await createServer({server:{middlewareMode:true,hmr:false},appType:'custom',ssr:{noExternal:['react-helmet-async','react-router-dom','lucide-react']},logLevel:'error'});
 after(()=>vite.close());
 const {render}=await vite.ssrLoadModule('/entry-server.tsx');
 const page=()=>load(render('/',{}));

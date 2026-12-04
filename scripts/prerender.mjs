@@ -2,6 +2,7 @@
  * Build-time prerender: StaticRouter + renderToString + react-helmet-async.
  * Writes dist/<route>/index.html so no-JS crawlers (GPTBot) see unique titles/H1s.
  */
+import './node-polyfill.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,6 +33,10 @@ export const PRERENDER_ROUTES = [
   '/blog/state-of-ai-search-april-2026',
   '/geo-agency-delhi-india',
   '/hire-geo-agency',
+  '/chatgpt-visibility-audit',
+  '/chatgpt-visibility-for-startups',
+  '/get-cited-in-chatgpt',
+  '/get-recommended-by-chatgpt',
   '/best-geo-agencies-india',
   '/what-is-generative-engine-optimization',
   '/geo-pricing-cost-guide-2026',
@@ -58,6 +63,7 @@ const vite = await createServer({
   root,
   server: { middlewareMode: true, hmr: false },
   appType: 'custom',
+  ssr: { noExternal: ['react-helmet-async', 'react-router-dom', 'lucide-react'] },
   logLevel: 'error',
   define: {
     'process.env.API_KEY': JSON.stringify(''),

@@ -25,6 +25,38 @@
       "destination": "/about/index.html"
     },
     {
+      "source": "/chatgpt-visibility-audit",
+      "destination": "/chatgpt-visibility-audit/index.html"
+    },
+    {
+      "source": "/chatgpt-visibility-audit/",
+      "destination": "/chatgpt-visibility-audit/index.html"
+    },
+    {
+      "source": "/chatgpt-visibility-for-startups",
+      "destination": "/chatgpt-visibility-for-startups/index.html"
+    },
+    {
+      "source": "/chatgpt-visibility-for-startups/",
+      "destination": "/chatgpt-visibility-for-startups/index.html"
+    },
+    {
+      "source": "/get-cited-in-chatgpt",
+      "destination": "/get-cited-in-chatgpt/index.html"
+    },
+    {
+      "source": "/get-cited-in-chatgpt/",
+      "destination": "/get-cited-in-chatgpt/index.html"
+    },
+    {
+      "source": "/get-recommended-by-chatgpt",
+      "destination": "/get-recommended-by-chatgpt/index.html"
+    },
+    {
+      "source": "/get-recommended-by-chatgpt/",
+      "destination": "/get-recommended-by-chatgpt/index.html"
+    },
+    {
       "source": "/contact",
       "destination": "/contact/index.html"
     },
@@ -298,12 +330,12 @@
     },
     {
       "source": "/ai-visibility",
-      "destination": "/#process",
+      "destination": "/chatgpt-visibility-audit",
       "permanent": true
     },
     {
       "source": "/ai-visibility/",
-      "destination": "/#process",
+      "destination": "/chatgpt-visibility-audit",
       "permanent": true
     },
     {

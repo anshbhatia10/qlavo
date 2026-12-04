@@ -63,8 +63,8 @@ export const AppRoutes: React.FC = () => (
         );
       })}
       {/* Retired redundant routes redirect cleanly to their unified destinations */}
-      <Route path="/ai-visibility" element={<Navigate to="/#process" replace />} />
-      <Route path="/ai-visibility/*" element={<Navigate to="/#process" replace />} />
+      <Route path="/ai-visibility" element={<Navigate to="/chatgpt-visibility-audit" replace />} />
+      <Route path="/ai-visibility/*" element={<Navigate to="/chatgpt-visibility-audit" replace />} />
       <Route path="/geo-calculator" element={<Navigate to="/#audit" replace />} />
       <Route path="/geo-calculator/*" element={<Navigate to="/#audit" replace />} />
     </Routes>

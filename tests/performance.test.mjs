@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createServer } from 'vite';
 import { load } from 'cheerio';
 
-const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
+const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', ssr: { noExternal: ['react-helmet-async', 'react-router-dom', 'lucide-react'] }, logLevel: 'error' });
 after(() => vite.close());
 
 test('local CSS replaces runtime Tailwind and remote fonts', async () => {
@@ -30,7 +30,7 @@ test('nonhome pages are dynamic client chunks while all routes still render sync
   const { render } = await vite.ssrLoadModule('/entry-server.tsx');
   const script = fs.readFileSync('scripts/prerender.mjs', 'utf8');
   const routes = [...script.matchAll(/^  '(\/[^']*)',/gm)].map(match => match[1]);
-  assert.equal(routes.length, 34);
+  assert.equal(routes.length, 38);
   const rewrites = JSON.parse(fs.readFileSync('vercel.json', 'utf8')).rewrites;
   const sitemap = fs.readFileSync('public/sitemap.xml', 'utf8');
   for (const path of routes) {

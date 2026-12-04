@@ -11,7 +11,7 @@ import { load } from 'cheerio';
 const vite = await createServer({
   server: { middlewareMode: true, hmr: false },
   optimizeDeps: { noDiscovery: true, include: [] },
-  appType: 'custom',
+  appType: 'custom', ssr: { noExternal: ['react-helmet-async', 'react-router-dom', 'lucide-react'] },
   logLevel: 'error',
 });
 after(() => vite.close());

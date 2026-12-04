@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 import { load } from 'cheerio';
 
 const template = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
+const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', ssr: { noExternal: ['react-helmet-async', 'react-router-dom', 'lucide-react'] }, logLevel: 'error' });
 after(() => vite.close());
 const { render } = await vite.ssrLoadModule('/entry-server.tsx');
 const prerenderSource = fs.readFileSync(new URL('../scripts/prerender.mjs', import.meta.url), 'utf8');

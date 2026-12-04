@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 import { load } from 'cheerio';
 
-const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
+const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false }, appType: 'custom', ssr: { noExternal: ['react-helmet-async', 'react-router-dom', 'lucide-react'] }, logLevel: 'error' });
 after(() => vite.close());
 const React = (await import('react')).default;
 const { renderToString } = await import('react-dom/server');
