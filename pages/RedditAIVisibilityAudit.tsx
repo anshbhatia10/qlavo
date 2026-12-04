@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SEOMeta from '../components/SEOMeta';
 import { FileSearch, MessageSquare, CheckCircle, AlertTriangle, Search } from 'lucide-react';
 
@@ -128,14 +129,14 @@ const RedditAIVisibilityAudit: React.FC = () => {
           <div className="space-y-6">
             {auditSteps.map((s, i) => (
               <div key={i} className="bg-white/5 border border-white/10 rounded-xl p-6 relative">
-                <div className="absolute -top-3 -left-1 w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-black font-bold text-sm">
+                <div className="absolute -top-3 -left-1 w-8 h-8 bg-emerald-500 border border-white/15 rounded-full flex items-center justify-center text-white font-bold text-sm">
                   {s.step}
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2 ml-6">{s.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed mb-3">{s.desc}</p>
-                <div className="flex gap-3 text-xs">
-                  <span className="bg-blue-500/10 text-blue-300 px-2 py-1 rounded-full">⏱ {s.time}</span>
-                  <span className="bg-yellow-500/10 text-yellow-300 px-2 py-1 rounded-full">💡 {s.tip}</span>
+                <div className="flex flex-wrap gap-3 text-xs">
+                  <span className="bg-blue-500/10 text-blue-300 px-3 py-1 rounded-full">Time: {s.time}</span>
+                  <span className="bg-yellow-500/10 text-yellow-300 px-3 py-1 rounded-full">Tip: {s.tip}</span>
                 </div>
               </div>
             ))}
@@ -212,13 +213,14 @@ const RedditAIVisibilityAudit: React.FC = () => {
         </div>
 
         <div className="bg-gradient-to-br from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-xl p-8">
-          <h2 className="text-xl font-bold mb-4">Need Help With the Audit?</h2>
-          <p className="text-gray-300 text-sm leading-relaxed mb-4">
-            <strong className="text-emerald-400">Qlavo</strong> runs 40-prompt audits across ChatGPT and Gemini every week as part of our own research. We deliver full AI visibility audits as a standalone service or as part of ongoing GEO engagement. Same methodology, same rigor, delivered as a branded PDF report.
+          <h2 className="text-xl font-bold mb-4">Want Us to Run a Check for You?</h2>
+          <p className="text-gray-300 text-sm leading-relaxed mb-5">
+            <strong className="text-emerald-400">Qlavo</strong> tests real buyer questions in fresh ChatGPT Temporary Chats so you see the exact answers, cited URLs, and competitors recommended instead of you. Send us your site and a question — we'll email you the raw check for free.
           </p>
-          <p className="text-gray-400 text-sm">
-            Contact: info@qlavo.in
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/#audit" className="q-button">Get a free visibility audit →</Link>
+            <a href="mailto:ansh@qlavo.co.in" className="text-gray-400 text-sm underline">ansh@qlavo.co.in</a>
+          </div>
         </div>
       </div>
     </div>

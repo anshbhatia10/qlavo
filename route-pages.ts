@@ -22,11 +22,9 @@ export const marketingRoutes = [
   ['/refund-policy', 'RefundPolicy'],
   ['/partners', 'Partners'],
   ['/sample-deliverable', 'SampleDeliverable'],
-  ['/ai-visibility', 'AIVisibility'],
   ['/geo-resources', 'GEOResources'],
   ['/ai-search-report-2026', 'AIReport2026'],
   ['/ai-glossary', 'AIGlossary'],
-  ['/geo-calculator', 'GEOCalculator'],
   ['/blog', 'BlogIndex'],
   ['/top-7-geo-signals-2026', 'GEOSignals'],
   ['/blog/7-signals-ai-engines-brand-exists', 'GEOSignals7'],
@@ -71,5 +69,8 @@ export async function preloadRoute(pathname: string): Promise<void> {
 
 export const editorialRoute = (pathname: string): boolean => ![
   '/', '/about', '/contact', '/partners', '/sample-deliverable', '/v2',
-  '/ai-visibility', '/geo-calculator', '/geo-agency-delhi-india', '/hire-geo-agency', '/best-geo-agencies-india',
+  '/terms', '/privacy', '/refund-policy', '/review',
+  '/case-studies/rally-corp', '/case-studies/smarter-tracks',
+  '/blog', '/geo-resources',
+  '/geo-agency-delhi-india', '/hire-geo-agency', '/best-geo-agencies-india',
 ].includes(pathname.replace(/\/+$/, '') || '/');

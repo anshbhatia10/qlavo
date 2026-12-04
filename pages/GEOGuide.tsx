@@ -18,7 +18,7 @@ GEO is not a replacement for SEO. It is a new layer on top of it. The brands tha
   },
   {
     type: 'callout',
-    content: `📊 **Latest research:** A 10-week audit of 15 ChatGPT buyer-intent queries found that **93% of cited GEO agencies churn week-over-week**. Only 2 of 30+ agencies maintained persistent visibility. Source: Qlavo W8 Prompt Audit, July 2026.`,
+    content: `Latest research: A 10-week audit of 15 ChatGPT buyer-intent queries found that 93% of cited GEO agencies churn week-over-week. Only 2 of 30+ agencies maintained persistent visibility. Source: Qlavo W8 Prompt Audit, July 2026.`,
   },
   {
     icon: <Brain className="w-5 h-5" />,
@@ -65,7 +65,7 @@ After auditing hundreds of prompts across ChatGPT, Perplexity, Gemini, and Googl
 
 First, it is structured for extraction. Clear H2 headings, short paragraphs, bullet points, FAQ sections. An AI should be able to grab a single paragraph and quote it as a complete answer.
 
-Second, it is concrete. Specific numbers, named entities, dates, locations. "We help businesses grow" gets ignored. "Qlavo is a Delhi-based GEO agency that helps B2B companies appear in ChatGPT, Perplexity, and Google AI Overviews" gets cited.
+Second, it is concrete. Specific numbers, named entities, dates, locations. "We help businesses grow" gets ignored. "Qlavo is a New Delhi-based GEO agency that helps B2B companies show up in ChatGPT recommendations" gets cited.
 
 Third, it is third-party validated. AI systems trust consensus. A claim made only on your own website carries less weight than the same claim repeated on LinkedIn, Crunchbase, a podcast, a guest post, and two industry blogs.
 
@@ -357,12 +357,13 @@ const GEOGuide: React.FC = () => {
               Open ChatGPT right now. Type a question about your industry — the kind your customers ask.
               Does your brand appear in the answer? If not, you now know what to work on.
             </p>
-            <p className="text-zinc-500 text-sm font-light">
-              We wrote this guide because we believe clear information about how AI search works
-              helps everyone make better decisions. Qlavo is a worldwide B2B GEO agency headquartered in New Delhi.
-              We help brands get cited by AI. But the principles in this guide apply whether you
+            <p className="text-zinc-500 text-sm font-light mb-8">
+              We wrote this guide because clear information about how AI search works
+              helps everyone make better decisions. Qlavo is a worldwide B2B GEO agency headquartered in New Delhi,
+              focused on ChatGPT visibility. The principles in this guide apply whether you
               work with us or not.
             </p>
+            <a href="/#audit" className="q-button">Get a free visibility audit →</a>
           </div>
         </section>
       </div>

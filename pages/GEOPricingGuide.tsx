@@ -139,10 +139,19 @@ const GEOPricingGuide: React.FC = () => {
               Qlavo runs one monthly plan instead of tiers, <strong className="text-white">scoped and quoted in writing for each business</strong>, cancel any time. We agree ten buyer questions and re-run them in fresh ChatGPT chats every month, with every answer shared. The fee and the questions are agreed in writing before work starts.
             </p>
             <p className="text-zinc-300 font-light leading-relaxed mb-4">
-              Larger agencies quote monthly retainers that scale with content production, multi-region entity work and real-time monitoring. A fixed plan keeps the fee predictable while the scope stays explicit.
+              Larger agencies quote monthly retainers that scale with content production, multi-region entity work and real-time monitoring. One scoped monthly plan keeps the fee predictable while the deliverables stay explicit.
             </p>
             <p className="text-zinc-400 font-light leading-relaxed text-sm">
-              <Link className="text-emerald-400 hover:text-emerald-300" to="/contact">Ask for a quote →</Link> · <Link className="text-emerald-400 hover:text-emerald-300" to="/terms">Read the exact terms →</Link>
+              <Link className="text-emerald-400 hover:text-emerald-300" to="/#audit">Get a free visibility audit →</Link> · <Link className="text-emerald-400 hover:text-emerald-300" to="/terms">Read the exact terms →</Link>
+            </p>
+          </div>
+
+          <div className="mb-8">
+            <h2 className="text-2xl font-semibold text-white tracking-tight mb-2">
+              How most GEO agencies structure tiers
+            </h2>
+            <p className="text-zinc-400 font-light">
+              Qlavo doesn&rsquo;t sell tiered packages — we scope one monthly plan in writing. Across the rest of the market, agencies typically group services into three levels:
             </p>
           </div>
 
@@ -159,7 +168,7 @@ const GEOPricingGuide: React.FC = () => {
               >
                 {tier.highlighted && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="text-[10px] uppercase tracking-[0.15em] font-semibold bg-emerald-500 text-black px-4 py-1.5 rounded-full">
+                    <span className="text-[10px] uppercase tracking-[0.15em] font-semibold border border-white/15 bg-zinc-900 text-white px-4 py-1.5 rounded-full">
                       Most Common
                     </span>
                   </div>
@@ -190,10 +199,10 @@ const GEOPricingGuide: React.FC = () => {
                 </div>
 
                 <Link
-                  to="/contact"
+                  to="/#audit"
                   className="mt-6 inline-flex items-center justify-center gap-2 w-full py-3 border border-white/15 text-white rounded-full text-sm font-semibold hover:bg-white/5 hover:border-white/30 transition-all"
                 >
-                  Get Pricing <span className="text-emerald-400">→</span>
+                  Request a free audit <span className="text-emerald-400">→</span>
                 </Link>
               </div>
             ))}

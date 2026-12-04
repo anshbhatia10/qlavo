@@ -90,8 +90,8 @@ const BlogIndex: React.FC = () => (
     </section>
 
     <section className="q-container q-section q-rule ed-closing" aria-labelledby="journal-next">
-      <div><p className="q-eyebrow">From reading to practice</p><h2 id="journal-next" className="q-section-heading">Start with the foundations.</h2></div>
-      <div><p className="ed-muted">Understand the terminology, compare SEO and GEO, and work through a practical baseline before deciding what to change.</p><Link to="/geo-resources" className="q-button">Explore GEO resources <span aria-hidden="true">↗</span></Link><Link to="/contact" className="q-text-link ed-follow-link">Discuss a project</Link></div>
+      <div><p className="q-eyebrow">From reading to practice</p><h2 id="journal-next" className="q-section-heading">See where you stand today.</h2></div>
+      <div><p className="ed-muted">Want to see what ChatGPT actually says when buyers ask about your category? Request a free check or explore the field guide.</p><Link to="/#audit" className="q-button">Get a free visibility audit <span aria-hidden="true">→</span></Link><Link to="/geo-resources" className="q-text-link ed-follow-link">Explore GEO resources</Link></div>
     </section>
   </div>
 );

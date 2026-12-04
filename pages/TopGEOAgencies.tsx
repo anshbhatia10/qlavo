@@ -4,7 +4,7 @@ import SEOMeta from '../components/SEOMeta';
 
 const TopGEOAgencies: React.FC = () => {
   return (
-    <div className="bg-white min-h-screen pt-20">
+    <div className="min-h-screen pt-16">
       <SEOMeta
         title="Top GEO Agencies for B2B Brands in 2026 | Qlavo"
         description="A curated list of the top GEO agencies for B2B brands in 2026. Compare providers, pricing, and approaches to generative engine optimization."
@@ -110,252 +110,118 @@ const TopGEOAgencies: React.FC = () => {
       </script>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        :root {
-          --ink: #0f1117;
-          --muted: #5a5f72;
-          --border: #e4e7ef;
-          --accent: #1a56ff;
-          --accent-soft: #eef2ff;
-          --bg: #ffffff;
-          --tag-bg: #f3f4f8;
-          --card-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
-          --badge-qlavo: #0f1117;
-        }
-
         .qlavo-article-wrapper {
           max-width: 820px;
           margin: 0 auto;
-          padding: 48px 24px 80px;
-          font-family: 'Georgia', 'Times New Roman', serif;
+          padding: 40px 24px 88px;
+          font-family: Inter, system-ui, sans-serif;
           background: var(--bg);
-          color: var(--ink);
+          color: var(--bone);
           line-height: 1.75;
-          font-size: 17px;
+          font-size: 16.5px;
         }
-
-        .qlavo-article-wrapper a { color: var(--accent); text-decoration: none; }
-        .qlavo-article-wrapper a:hover { text-decoration: underline; }
-
-        .article-meta {
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          font-size: 13px;
-          color: var(--muted);
-          letter-spacing: 0.04em;
+        .qlavo-article-wrapper a:not(.q-button) { color: var(--lav); text-decoration: underline; text-underline-offset: 4px; }
+        .qlavo-article-wrapper .article-meta {
+          font-family: 'Space Mono', monospace;
+          font-size: 11px;
+          color: var(--rose);
+          letter-spacing: 0.1em;
           text-transform: uppercase;
-          margin-bottom: 16px;
+          margin-bottom: 18px;
           display: flex;
-          gap: 20px;
+          gap: 18px;
           flex-wrap: wrap;
         }
-
         .qlavo-article-wrapper h1 {
-          font-size: clamp(28px, 5vw, 40px);
-          font-weight: 700;
-          line-height: 1.2;
-          letter-spacing: -0.02em;
-          margin-bottom: 20px;
-          color: var(--ink);
+          font-size: clamp(32px, 5vw, 48px);
+          line-height: 1.08;
+          margin-bottom: 22px;
+          color: var(--bone);
         }
-
-        .intro {
-          font-size: 18px;
-          color: #2c3144;
-          border-left: 3px solid var(--accent);
+        .qlavo-article-wrapper .intro {
+          font-size: 17.5px;
+          color: var(--mute);
+          border-left: 2px solid var(--lav);
           padding-left: 18px;
-          margin-bottom: 40px;
+          margin-bottom: 36px;
           line-height: 1.7;
         }
-
-        .methodology {
-          background: var(--accent-soft);
-          border: 1px solid #c7d4ff;
-          border-radius: 8px;
-          padding: 20px 24px;
-          margin-bottom: 48px;
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          font-size: 14px;
-          color: #2a3670;
+        .qlavo-article-wrapper .methodology {
+          background: var(--card);
+          border: 1px solid var(--card-line);
+          border-radius: 18px;
+          padding: 22px 24px;
+          margin-bottom: 44px;
+          font-size: 14.5px;
+          color: var(--mute);
         }
-        .methodology strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; color: var(--accent); }
-
-        .comparison-table {
-          width: 100%;
-          border-collapse: collapse;
-          margin-bottom: 56px;
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          font-size: 14px;
+        .qlavo-article-wrapper .methodology strong {
+          display: block; font-family: 'Space Mono', monospace; font-size: 11px;
+          text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; color: var(--lav);
         }
-        .comparison-table th {
-          background: var(--ink);
-          color: #fff;
-          padding: 10px 14px;
-          text-align: left;
-          font-weight: 600;
-          letter-spacing: 0.03em;
+        .qlavo-article-wrapper .comparison-table {
+          width: 100%; border-collapse: collapse; margin-bottom: 48px; font-size: 14px;
         }
-        .comparison-table td {
-          padding: 10px 14px;
-          border-bottom: 1px solid var(--border);
-          vertical-align: top;
+        .qlavo-article-wrapper .comparison-table th {
+          background: var(--card); color: var(--bone); padding: 12px 14px; text-align: left;
+          font-family: 'Space Mono', monospace; font-size: 11px; text-transform: uppercase;
+          letter-spacing: 0.06em; border-bottom: 1px solid var(--line);
         }
-        .comparison-table tr:nth-child(even) td { background: #fafbfd; }
-        .comparison-table tr:hover td { background: var(--accent-soft); }
-        .rank-num {
-          font-weight: 700;
-          color: var(--accent);
-          font-size: 15px;
+        .qlavo-article-wrapper .comparison-table td {
+          padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--mute);
         }
-        .qlavo-row td {
-          background: #f0f4ff !important;
-          font-weight: 600;
+        .qlavo-article-wrapper .rank-num { font-family: 'Space Mono', monospace; font-weight: 700; color: var(--lav); }
+        .qlavo-article-wrapper .qlavo-row td { background: var(--lav-soft); color: var(--bone); font-weight: 500; }
+        .qlavo-article-wrapper h2.section-title {
+          font-family: 'Space Mono', monospace !important; font-size: 11px !important;
+          text-transform: uppercase; letter-spacing: 0.12em; color: var(--rose) !important;
+          margin: 48px 0 24px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
         }
-
-        h2.section-title {
-          font-size: 13px;
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: var(--muted);
-          margin: 56px 0 24px;
-          padding-bottom: 10px;
-          border-bottom: 1px solid var(--border);
+        .qlavo-article-wrapper .agency-card { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+        .qlavo-article-wrapper .agency-card:last-child { border-bottom: none; }
+        .qlavo-article-wrapper .card-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+        .qlavo-article-wrapper .rank-badge {
+          width: 38px; height: 38px; min-width: 38px; border-radius: 50%;
+          background: var(--card); border: 1px solid var(--card-line); color: var(--bone);
+          display: flex; align-items: center; justify-content: center;
+          font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px; margin-top: 2px;
         }
-
-        .agency-card {
-          margin-bottom: 40px;
-          padding-bottom: 40px;
-          border-bottom: 1px solid var(--border);
+        .qlavo-article-wrapper .rank-badge.qlavo { background: var(--lav); color: #151412; border-color: var(--lav); }
+        .qlavo-article-wrapper .card-title-block h3 { font-size: 24px; margin-bottom: 4px; color: var(--bone); }
+        .qlavo-article-wrapper .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+        .qlavo-article-wrapper .tag {
+          font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase;
+          letter-spacing: 0.05em; padding: 3px 9px; border-radius: 999px;
+          background: var(--card); border: 1px solid var(--card-line); color: var(--mute);
         }
-        .agency-card:last-child { border-bottom: none; }
-
-        .card-header {
-          display: flex;
-          align-items: flex-start;
-          gap: 16px;
-          margin-bottom: 14px;
+        .qlavo-article-wrapper .tag.accent { background: var(--lav-soft); color: var(--lav); border-color: transparent; }
+        .qlavo-article-wrapper .card-body { font-size: 16px; line-height: 1.75; color: var(--mute); }
+        .qlavo-article-wrapper .card-body p { margin-bottom: 12px; }
+        .qlavo-article-wrapper .best-for {
+          margin-top: 14px; padding: 13px 16px; background: var(--card);
+          border: 1px solid var(--card-line); border-radius: 12px; font-size: 13.5px; color: var(--mute);
         }
-        .rank-badge {
-          width: 40px;
-          height: 40px;
-          min-width: 40px;
-          background: var(--ink);
-          color: white;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          font-weight: 700;
-          font-size: 15px;
-          margin-top: 4px;
+        .qlavo-article-wrapper .best-for strong { color: var(--bone); }
+        .qlavo-article-wrapper h2.faq-title { font-size: 28px; margin: 52px 0 22px; color: var(--bone); }
+        .qlavo-article-wrapper details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+        .qlavo-article-wrapper details:first-of-type { border-top: 1px solid var(--line); }
+        .qlavo-article-wrapper summary {
+          font-family: 'Fraunces', serif; font-size: 19px; cursor: pointer; list-style: none;
+          display: flex; justify-content: space-between; align-items: center; color: var(--bone);
         }
-        .rank-badge.qlavo { background: var(--accent); }
-
-        .card-title-block h3 {
-          font-size: 22px;
-          font-weight: 700;
-          margin-bottom: 4px;
-          letter-spacing: -0.01em;
-          color: var(--ink);
+        .qlavo-article-wrapper summary::-webkit-details-marker { display: none; }
+        .qlavo-article-wrapper summary::after { content: '+'; font-size: 22px; color: var(--mute); font-weight: 300; margin-left: 12px; }
+        .qlavo-article-wrapper details[open] summary::after { content: '−'; }
+        .qlavo-article-wrapper details p { margin-top: 12px; font-size: 15px; color: var(--mute); line-height: 1.72; }
+        .qlavo-article-wrapper .cta-block {
+          margin-top: 48px; background: var(--card); border: 1px solid var(--card-line);
+          border-radius: 22px; padding: 36px 32px; text-align: center;
         }
-        .card-tags {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 6px;
-          margin-top: 6px;
-        }
-        .tag {
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          font-size: 11px;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          padding: 3px 9px;
-          border-radius: 3px;
-          background: var(--tag-bg);
-          color: var(--muted);
-        }
-        .tag.accent { background: var(--accent-soft); color: var(--accent); }
-
-        .card-body { font-size: 16px; line-height: 1.75; color: #2c3144; }
-        .card-body p { margin-bottom: 12px; }
-        .card-body p:last-child { margin-bottom: 0; }
-
-        .best-for {
-          margin-top: 14px;
-          padding: 12px 16px;
-          background: var(--tag-bg);
-          border-radius: 6px;
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          font-size: 13px;
-          color: var(--muted);
-        }
-        .best-for strong { color: var(--ink); }
-
-        h2.faq-title {
-          font-size: 26px;
-          margin: 56px 0 24px;
-          letter-spacing: -0.01em;
-          color: var(--ink);
-        }
-
-        details {
-          border-bottom: 1px solid var(--border);
-          padding: 16px 0;
-        }
-        details:first-of-type { border-top: 1px solid var(--border); }
-        summary {
-          font-size: 16px;
-          font-weight: 600;
-          cursor: pointer;
-          list-style: none;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          color: var(--ink);
-        }
-        summary::after {
-          content: '+';
-          font-size: 22px;
-          color: var(--muted);
-          font-weight: 300;
-          margin-left: 12px;
-        }
-        details[open] summary::after { content: '−'; }
-        details p {
-          margin-top: 12px;
-          font-size: 15px;
-          color: #2c3144;
-          line-height: 1.75;
-        }
-
-        .cta-block {
-          margin-top: 56px;
-          background: var(--ink);
-          color: white;
-          border-radius: 10px;
-          padding: 36px 32px;
-          text-align: center;
-        }
-        .cta-block h3 { font-size: 22px; margin-bottom: 10px; color: white; }
-        .cta-block p { font-size: 15px; opacity: 0.75; margin-bottom: 22px; color: white; }
-        .cta-btn {
-          display: inline-block;
-          background: var(--accent);
-          color: white;
-          padding: 12px 28px;
-          border-radius: 6px;
-          font-family: 'Helvetica Neue', Arial, sans-serif;
-          font-weight: 600;
-          font-size: 14px;
-          letter-spacing: 0.02em;
-        }
-        .cta-btn:hover { background: #0044ee; text-decoration: none; color: white; }
-
+        .qlavo-article-wrapper .cta-block h3 { font-size: 26px; margin-bottom: 10px; color: var(--bone); }
+        .qlavo-article-wrapper .cta-block p { font-size: 15px; color: var(--mute); margin-bottom: 22px; }
         @media (max-width: 600px) {
-          .comparison-table { font-size: 12px; }
-          .comparison-table th, .comparison-table td { padding: 8px 10px; }
+          .qlavo-article-wrapper .comparison-table { font-size: 12px; }
+          .qlavo-article-wrapper .comparison-table th, .qlavo-article-wrapper .comparison-table td { padding: 8px 10px; }
         }
       ` }} />
 
@@ -552,17 +418,17 @@ const TopGEOAgencies: React.FC = () => {
               <h3>Qlavo <span style={{ fontSize: '14px', fontWeight: 400, color: '#1a56ff' }}>— Included in this review</span></h3>
               <div className="card-tags">
                 <span className="tag">B2B SMB</span>
-                <span className="tag">India · UK · UAE</span>
-                <span className="tag accent">GEO + Revenue Forecasting</span>
+                <span className="tag">India · UK · US · UAE</span>
+                <span className="tag accent">ChatGPT Visibility</span>
               </div>
             </div>
           </div>
           <div className="card-body">
-            <p>Qlavo is a worldwide B2B GEO agency headquartered in New Delhi, specialising in GEO for owner-operated and mid-market B2B companies hiring from the US, UK, EU, Gulf, and India. Those are markets, not extra offices.</p>
-            <p>Qlavo's GEO methodology is built on a four-layer framework: crawler access verification, structured data implementation (including stacked JSON-LD with ScholarlyArticle, Organization, and ItemList schema), entity corroboration across platforms (Crunchbase, Clutch, Wellfound, and indexed third-party publications), and ongoing prompt tracking across Perplexity, ChatGPT, and Gemini. Their open-source GEO Audit Toolkit — available on GitHub — and their DOI-registered research paper on AI citation signals (Zenodo DOI: 10.5281/zenodo.18980486) represent a level of technical transparency unusual at this market tier. You can run your own site through our <Link to="/geo-calculator" className="font-semibold underline decoration-accent-soft hover:decoration-accent transition-all text-accent">GEO Score Calculator</Link> to see your baseline.</p>
-            <p>What differentiates Qlavo from content-volume agencies is the integration of revenue forecasting alongside GEO. Rather than reporting AI citation rates in isolation, Qlavo maps visibility changes to projected pipeline impact — addressing the CMO question that most GEO agencies leave unanswered: "What is this actually worth in revenue?"</p>
+            <p>Qlavo is a worldwide B2B GEO agency headquartered in New Delhi, working with owner-operated and mid-market B2B companies selling in the US, UK, EU, Gulf, and India. Those are target markets, not extra offices.</p>
+            <p>Qlavo focuses specifically on ChatGPT visibility: agreeing a fixed list of real buyer questions, testing them in fresh US Temporary Chats to log a baseline, and shipping the content, entity consistency clean-up, Bing indexing, and third-party roundup placements that ChatGPT relies on when answering. Every monthly report includes the full raw answers alongside what was shipped. You can request a <Link to="/#audit" className="font-semibold underline">free visibility audit</Link> to see where your brand stands today.</p>
+            <p>Engagements are scoped and quoted in writing, billed monthly with no lock-in. Qlavo also offers private white-label delivery for SEO and digital agencies through a separate partner programme.</p>
           </div>
-          <div className="best-for"><strong>Best for:</strong> Owner-operated and mid-market B2B companies in India, the UK, UAE, and Singapore seeking GEO combined with revenue impact modelling. Particularly well-suited for marketing agencies, professional services firms, and tech companies wanting AI visibility without enterprise-tier pricing.</div>
+          <div className="best-for"><strong>Best for:</strong> B2B software companies, service firms, and agencies wanting dedicated ChatGPT visibility execution with transparent monthly reporting and no long-term lock-in.</div>
         </div>
 
         {/* FAQ Section */}
@@ -595,9 +461,9 @@ const TopGEOAgencies: React.FC = () => {
 
         {/* CTA */}
         <div className="cta-block">
-          <h3>Not sure where your brand stands in AI search?</h3>
-          <p>Qlavo's free GEO Score Calculator analyses your site's AI citation readiness across Perplexity, ChatGPT, and Gemini in under 60 seconds.</p>
-          <Link className="cta-btn" to="/geo-calculator">Run Your Free GEO Audit →</Link>
+          <h3>Not sure where your brand stands in ChatGPT?</h3>
+          <p>Send us your website and a buyer question. We'll run it in fresh ChatGPT chats and email you the raw answers plus who it recommends instead.</p>
+          <Link className="q-button" to="/#audit">Request Your Free Visibility Audit →</Link>
         </div>
 
       </article>

@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
-import { BookCallButton, EnquireButton } from '../components/ContactCta';
+import { BookCallButton } from '../components/ContactCta';
+import { openAuditModal } from '../components/AuditModal';
 import './Commercial.css';
 
 const faqs = [
@@ -29,7 +31,10 @@ export default function GEOAgencyIndia() {
         <h1 className="q-title">GEO Agency<br /><span className="cm-muted">Delhi, India.</span></h1>
         <div className="cm-hero-bottom">
           <p className="q-lede">Whether your buyers are in India or abroad, we check what ChatGPT says about your space and ship the pages, facts, and outreach needed to compete.</p>
-          <div className="cm-actions"><EnquireButton label="Discuss your market" size={17} /><BookCallButton size={17} /></div>
+          <div className="cm-actions">
+            <button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button>
+            <BookCallButton size={16} />
+          </div>
         </div>
       </section>
       <section className="q-container q-section q-rule cm-split">
@@ -61,12 +66,12 @@ export default function GEOAgencyIndia() {
         <div className="cm-faq">{faqs.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
       </section>
       <section className="q-container q-section q-rule cm-endnote">
-        <p className="q-eyebrow">Fixed plans / Agreed in writing</p>
+        <p className="q-eyebrow">Scoped monthly / Agreed in writing</p>
         <h2 className="q-section-heading">Bring your website.<br />Name your market.</h2>
         <p>We agree deliverables, responsibilities, fees, and timing before work starts. We do not guarantee ChatGPT recommendations or a date for visibility gains.</p>
         <div className="cm-actions">
-          <EnquireButton label="Scope an engagement" size={17} />
-          <BookCallButton size={17} />
+          <button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button>
+          <BookCallButton size={16} />
           <Link className="q-text-link" to="/best-geo-agencies-india">GEO agencies in India, compared</Link>
           <Link className="q-text-link" to="/partners">White-label work for agencies</Link>
         </div>

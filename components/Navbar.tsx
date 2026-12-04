@@ -1,29 +1,148 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
+import { BOOK_CALL_URL } from './ContactCta';
 import { Logo } from './Logo';
-import { BOOK_CALL_URL, enquireHref } from './ContactCta';
-const links=[['Services','/#services'],['Approach','/#approach'],['For agencies','/partners'],['About','/about']];
-const Navbar:React.FC<{scrolled?:boolean}>=()=>{
- const [open,setOpen]=useState(false);const location=useLocation();const toggleRef=useRef<HTMLButtonElement>(null);const headerRef=useRef<HTMLElement>(null);
- useEffect(()=>setOpen(false),[location.pathname,location.hash]);
- useEffect(()=>{
-  if(!open)return;
-  const previous=document.body.style.overflow;document.body.style.overflow='hidden';
-  const key=(e:KeyboardEvent)=>{
-   if(e.key==='Escape'){setOpen(false);toggleRef.current?.focus();}
-   if(e.key==='Tab'){
-    const items=Array.from(headerRef.current?.querySelectorAll<HTMLElement>('a,button')||[]).filter(el=>el.getClientRects().length>0);
-    const first=items[0],last=items[items.length-1];
-    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
-    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
-   }
+import { openAuditModal } from './AuditModal';
+
+/** Unified warm-editorial navigation across every Qlavo route.
+ *  On the homepage (/ and /v2), the hero carries its own quiet top bar at y=0 and this
+ *  frosted bar glides in on scroll. On all inner pages, it stays visible from y=0.
+ *  Mobile drawer lives outside the blurred bar so backdrop-filter never traps fixed height. */
+const Navbar: React.FC<{ scrolled?: boolean }> = () => {
+  const { pathname } = useLocation();
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+  const isHome = cleanPath === '/' || cleanPath === '/v2';
+
+  const [shown, setShown] = useState(!isHome);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isHome) {
+      setShown(true);
+      return;
+    }
+    const onScroll = () => setShown(window.scrollY > 90);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
+
+  useEffect(() => {
+    const onOpenMenu = () => setMenuOpen(true);
+    window.addEventListener('qlavo:open-menu', onOpenMenu);
+    return () => window.removeEventListener('qlavo:open-menu', onOpenMenu);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    const onResize = () => { if (window.innerWidth > 960) setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [menuOpen]);
+
+  const resultsHref = isHome ? '#results' : '/#results';
+  const processHref = isHome ? '#process' : '/#process';
+  const faqHref = isHome ? '#faq' : '/#faq';
+
+  const handleAuditClick = () => {
+    setMenuOpen(false);
+    openAuditModal();
   };
-  const resize=()=>{if(window.innerWidth>900)setOpen(false);};
-  document.addEventListener('keydown',key);window.addEventListener('resize',resize);
-  return()=>{document.body.style.overflow=previous;document.removeEventListener('keydown',key);window.removeEventListener('resize',resize);};
- },[open]);
- const close=()=>setOpen(false);
- return <header className="q-nav" ref={headerRef}><div className="q-container q-nav-inner"><Link className="q-brand" to="/" onClick={close} aria-label="Qlavo home"><Logo />Qlavo</Link><nav className="q-nav-links" aria-label="Primary">{links.map(([label,to])=><Link key={to} to={to} aria-current={location.pathname===to?'page':undefined}>{label}</Link>)}<a className="q-button" href={enquireHref()}>Enquire <ArrowUpRight size={15} /></a></nav><button className="q-menu-toggle" ref={toggleRef} type="button" aria-label={open?'Close menu':'Open menu'} aria-controls="mobile-navigation" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{open?<X size={20}/>:<Menu size={20}/>}</button></div><nav id="mobile-navigation" className="q-mobile-nav" hidden={!open} aria-label="Mobile">{links.map(([label,to])=><Link key={to} to={to} onClick={close} aria-current={location.pathname===to?'page':undefined}>{label}</Link>)}<a href={enquireHref()} onClick={close} className="q-button">Enquire <ArrowUpRight size={17} /></a><a href={BOOK_CALL_URL} onClick={close} className="q-button-secondary" target="_blank" rel="noopener noreferrer">Book a call <ArrowUpRight size={17} /></a></nav></header>;
+
+  return (
+    <>
+      <header className={`v2-nav${shown ? ' shown' : ''}`}>
+        <div className="v2-nav-inner">
+          <Link to="/" className="v2-nav-brand" aria-label="Qlavo home">
+            <Logo />
+            <span>Qlavo</span>
+          </Link>
+          <nav className="v2-nav-anchors" aria-label="Primary">
+            {isHome ? (
+              <>
+                <a href={resultsHref}>Results</a>
+                <a href={processHref}>How it works</a>
+              </>
+            ) : (
+              <>
+                <Link to={resultsHref}>Results</Link>
+                <Link to={processHref}>How it works</Link>
+              </>
+            )}
+            <Link to="/partners" aria-current={cleanPath === '/partners' ? 'page' : undefined}>For agencies</Link>
+            <Link to="/blog" aria-current={cleanPath === '/blog' ? 'page' : undefined}>Journal</Link>
+            <Link to="/about" aria-current={cleanPath === '/about' ? 'page' : undefined}>About</Link>
+          </nav>
+          <div className="v2-nav-links">
+            <button type="button" onClick={handleAuditClick} className="v2-btn v2-nav-cta">
+              Free audit <ArrowRight size={14} />
+            </button>
+            <button
+              type="button"
+              className="v2-menu-btn"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(v => !v)}
+            >
+              {menuOpen ? <X size={19} /> : <Menu size={19} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {menuOpen && (
+        <div className="v2-msheet" role="dialog" aria-modal="true" aria-label="Site navigation">
+          <div className="v2-msheet-top">
+            <Link to="/" className="v2-nav-brand" onClick={() => setMenuOpen(false)}>
+              <Logo />
+              <span>Qlavo</span>
+            </Link>
+            <button type="button" className="v2-menu-btn" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+              <X size={20} />
+            </button>
+          </div>
+
+          <nav className="v2-msheet-links" aria-label="Mobile">
+            <Link to="/#results" onClick={() => setMenuOpen(false)}>Client results</Link>
+            <Link to="/#process" onClick={() => setMenuOpen(false)}>How it works</Link>
+            <Link to={faqHref} onClick={() => setMenuOpen(false)}>Pricing &amp; FAQ</Link>
+            <Link to="/partners" onClick={() => setMenuOpen(false)}>For agencies</Link>
+            <Link to="/about" onClick={() => setMenuOpen(false)}>About Qlavo</Link>
+            <Link to="/blog" onClick={() => setMenuOpen(false)}>Journal</Link>
+            <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+          </nav>
+
+          <div className="v2-msheet-actions">
+            <button type="button" className="v2-btn v2-msheet-primary" onClick={handleAuditClick}>
+              Get a free visibility audit <ArrowRight size={16} />
+            </button>
+            <a
+              href={BOOK_CALL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="v2-btn-ghost v2-msheet-secondary"
+              onClick={() => setMenuOpen(false)}
+            >
+              Book a 20-min call <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </div>
+      )}
+    </>
+  );
 };
+
 export default Navbar;

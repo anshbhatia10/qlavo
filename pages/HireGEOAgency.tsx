@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
-import { BookCallButton, EnquireButton } from '../components/ContactCta';
+import { BookCallButton } from '../components/ContactCta';
+import { openAuditModal } from '../components/AuditModal';
 import './Commercial.css';
 
 const criteria = [
@@ -25,7 +27,10 @@ export default function HireGEOAgency() {
         <h1 className="q-title">Hire for the work.<br /><span className="cm-muted">Ask for the evidence.</span></h1>
         <div className="cm-hero-bottom">
           <p className="q-lede">If your brief is “help us show up when buyers ask ChatGPT,” look past a renamed content calendar. Here is what to ask any GEO agency—including us.</p>
-          <div className="cm-actions"><EnquireButton label="Discuss your brief" size={17} /><BookCallButton size={17} /></div>
+          <div className="cm-actions">
+            <button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button>
+            <BookCallButton size={16} />
+          </div>
         </div>
       </section>
       <section className="q-container q-section q-rule" aria-labelledby="criteria-heading">
@@ -48,7 +53,7 @@ export default function HireGEOAgency() {
         <div className="cm-prose">
           <p>SEO focuses on ranking pages in Google. GEO looks at what ChatGPT says when someone asks a buying question, and which pages it relies on to answer.</p>
           <p>They overlap. Clear pages, real proof, and consistent company facts help both—though neither a schema tag nor a blog post buys a guaranteed spot in ChatGPT.</p>
-          <Link className="q-text-link" to="/ai-visibility">See how we approach ChatGPT visibility</Link>
+          <Link className="q-text-link" to="/#process">See how we work</Link>
         </div>
       </section>
       <section className="q-container q-section q-rule cm-split">
@@ -79,7 +84,10 @@ export default function HireGEOAgency() {
         <p className="q-eyebrow">Make the brief concrete</p>
         <h2 className="q-section-heading">What do your buyers ask?</h2>
         <p>Bring your website, your market, and a question you want tested. We’ll tell you whether a scoped engagement makes sense.</p>
-        <div className="cm-actions"><EnquireButton size={17} /><BookCallButton size={17} /></div>
+        <div className="cm-actions">
+          <button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button>
+          <BookCallButton size={16} />
+        </div>
       </section>
     </div>
   );

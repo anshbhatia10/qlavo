@@ -15,7 +15,7 @@ const sections = [
     index: '02',
     title: 'Information we collect.',
     body: [
-      'When you email us, book a call, submit a client review, or become a client, we collect only the details you share with us: your name, business email, company name, website URL, billing details, and project communications.',
+      'When you request a free visibility audit, email us, book a call, submit a client review, or become a client, we collect only the details you share with us: your name, business email, company name, website URL, optional buyer question, billing details, and project communications.',
       'We do not run third-party advertising trackers or sell personal data.',
     ],
   },
@@ -23,7 +23,7 @@ const sections = [
     index: '03',
     title: 'How we use it.',
     body: [
-      'We use your information to reply to enquiries, schedule discovery calls, deliver agreed ChatGPT visibility work, issue invoices, and maintain legally required accounting and tax records.',
+      'We use your information to send requested visibility audits, reply to enquiries, schedule discovery calls, deliver agreed ChatGPT visibility work, issue invoices, and maintain legally required accounting and tax records.',
       'Client reviews submitted through qlavo.in/review are published only in the exact manner you select on the form.',
     ],
   },
@@ -63,7 +63,7 @@ export default function Privacy() {
         <div className="cm-section-intro">
           <p className="q-eyebrow">Policy</p>
           <h2 className="q-section-heading" id="privacy-heading">Five points.</h2>
-          <p className="cm-muted">Last updated 22 November 2026.</p>
+          <p className="cm-muted">Last updated 4 December 2026.</p>
         </div>
         <div className="cm-terms">
           {sections.map(s => (

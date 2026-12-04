@@ -5,7 +5,7 @@ import SEOMeta from '../components/SEOMeta';
 
 const StateOfAISearchApril2026: React.FC = () => {
   return (
-    <div className="bg-white min-h-screen pt-20">
+    <div className="min-h-screen pt-16">
       <SEOMeta
         title="State of AI Search — April 2026 Report | Qlavo Blog"
         description="Monthly analysis of the AI search landscape. Changes in ChatGPT, Gemini, Perplexity citations, and what they mean for your GEO strategy."
@@ -47,9 +47,9 @@ const StateOfAISearchApril2026: React.FC = () => {
       </script>
 
       <div className="max-w-4xl mx-auto px-6 py-12">
-        <Link to="/geo-resources" className="inline-flex items-center gap-2 text-zinc-500 hover:text-black transition-colors mb-8 group">
+        <Link to="/blog" className="inline-flex items-center gap-2 text-zinc-500 hover:text-black transition-colors mb-8 group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Resources
+          Back to Journal
         </Link>
 
         <article className="qlavo-article-wrapper">
@@ -58,7 +58,7 @@ const StateOfAISearchApril2026: React.FC = () => {
           </div>
 
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8 text-sm">
-            <strong className="text-amber-800">🔄 June 15, 2026 Update:</strong>
+            <strong className="text-amber-800">June 15, 2026 Update:</strong>
             <span className="text-amber-700"> This article now includes Google I/O 2026 data. AI Mode hit <strong>1 billion monthly users</strong> in its first year — faster than any Search feature in history. Queries are <strong>doubling every quarter</strong>. See the new section below.</span>
           </div>
 
@@ -87,21 +87,21 @@ const StateOfAISearchApril2026: React.FC = () => {
             <section>
               <h2 className="text-2xl font-bold text-black mb-6">Finding 1: Territorial Gaps in AI Overviews</h2>
               <p className="mb-4">
-                Google AI Overview triggered on 8 of 12 queries. Crucially, 4 high-intent queries (e.g., "GEO agency UK") returned **no AI Overview at all**. These represent "territorial gaps" — unclaimed competitive space where the first brand to establish authority will likely own the future AI-curated answer.
+                Google AI Overview triggered on 8 of 12 queries. Crucially, 4 high-intent queries (e.g., "GEO agency UK") returned <strong>no AI Overview at all</strong>. These represent "territorial gaps" — unclaimed competitive space where the first brand to establish authority will likely own the future AI-curated answer.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-black mb-6">Finding 2: The Dominance of Service Pages</h2>
               <p className="mb-4">
-                100% of cited URLs in Google AI Overviews were either **dedicated service pages** (e.g., /services/geo/) or **third-party roundups**. Zero AI Overviews cited general blog posts or homepages. If you don't have a dedicated page, you don't exist in the AI summary.
+                100% of cited URLs in Google AI Overviews were either <strong>dedicated service pages</strong> (e.g., /services/geo/) or <strong>third-party roundups</strong>. Zero AI Overviews cited general blog posts or homepages. If you don't have a dedicated page, you don't exist in the AI summary.
               </p>
             </section>
 
             <section>
               <h2 className="text-2xl font-bold text-black mb-6">Finding 3: ChatGPT's Source Logic</h2>
               <p className="mb-4">
-                ChatGPT prioritises **aggregator listicles** over agency websites. For agency discovery queries, it cited articles from Linkflow, Siege Media, and Growthner rather than the agencies themselves. To win in ChatGPT, you need to be *in* the lists it reads.
+                ChatGPT prioritises <strong>aggregator listicles</strong> over agency websites. For agency discovery queries, it cited articles from Linkflow, Siege Media, and Growthner rather than the agencies themselves. To win in ChatGPT, you need to be <em>in</em> the lists it reads.
               </p>
             </section>
 
@@ -148,7 +148,7 @@ const StateOfAISearchApril2026: React.FC = () => {
             </section>
 
             <section className="mt-12">
-              <h2 className="text-2xl font-bold text-black mb-4">🆕 Google I/O 2026: What Changed</h2>
+              <h2 className="text-2xl font-bold text-black mb-4">Google I/O 2026: What Changed</h2>
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-6 mb-6">
                 <p className="text-emerald-900 text-sm leading-relaxed mb-4">
                   Google I/O 2026 (May) confirmed three shifts that reshape the GEO landscape since this article was first published:
@@ -165,15 +165,15 @@ const StateOfAISearchApril2026: React.FC = () => {
             </section>
 
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-8 text-sm">
-              <strong className="text-amber-800">🔄 June 22, 2026 Update:</strong>
+              <strong className="text-amber-800">June 22, 2026 Update:</strong>
               <span className="text-amber-700"> We ran another 15-prompt audit across ChatGPT and Gemini — this time scanning for Indian brands across SaaS, fintech, edtech, D2C, and enterprise AI. The result: <strong>zero Indian brands cited across all 15 prompts</strong>. Not one. Meanwhile, Minuttia surged to become the #1 cited GEO agency (displacing Siege Media), and 93% of cited domains rotated between our June 1 and June 22 audits. The competitive landscape is churning faster than we expected — and the India gap is real.</span>
             </div>
 
             <div className="bg-zinc-50 border border-zinc-200 rounded-3xl p-8 mt-12 text-center">
-              <h3 className="text-xl font-semibold text-black mb-4">Want to see where your brand stands?</h3>
-              <p className="text-zinc-500 mb-8 max-w-lg mx-auto">Our research shows that technical gaps (like missing schema or blocked crawlers) are the primary reason B2B brands stay invisible to AI.</p>
-              <Link to="/geo-calculator" className="inline-flex items-center gap-2 px-10 py-4 bg-black text-white font-semibold rounded-full hover:bg-zinc-800 transition-all">
-                Run Your Free GEO Audit
+              <h3 className="text-xl font-semibold text-black mb-4">Want to see where your brand stands in ChatGPT?</h3>
+              <p className="text-zinc-500 mb-8 max-w-lg mx-auto">Send us your website and a buyer question. We'll run it in fresh chats and email you the raw answers and who it recommends instead.</p>
+              <Link to="/#audit" className="q-button">
+                Get a free visibility audit →
               </Link>
             </div>
           </div>

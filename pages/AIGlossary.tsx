@@ -144,15 +144,12 @@ const AIGlossary: React.FC = () => {
       {/* CTA */}
       <section className="py-20 text-center border-t border-white/5">
          <div className="max-w-2xl mx-auto px-6">
-          <h2 className="text-2xl md:text-4xl font-semibold text-white mb-6">Need help navigating AI visibility?</h2>
+          <h2 className="text-2xl md:text-4xl font-semibold text-white mb-6">Want to see how ChatGPT describes your brand?</h2>
           <p className="text-zinc-400 mb-8 text-base font-light">
-            Our team builds custom Generative Engine Optimization strategies for modern businesses.
+            Send us your website and a buyer question. We'll run it in fresh chats and email you the raw answers.
           </p>
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-all hover:scale-[1.05]"
-          >
-            Talk to an Expert
+          <Link to="/#audit" className="q-button">
+            Get a free visibility audit →
           </Link>
         </div>
       </section>

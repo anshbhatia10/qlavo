@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SEOMeta from '../components/SEOMeta';
 import { Search, CheckCircle, AlertTriangle, TrendingUp, MessageSquare } from 'lucide-react';
 
@@ -146,9 +147,10 @@ const RedditBestGEOTools: React.FC = () => {
           <p className="text-gray-300 text-sm leading-relaxed mb-4">
             Most Reddit threads agree on one thing: the tool matters less than the strategy. Start by manually asking 10 buyer-intent questions in ChatGPT and Perplexity. Note every source cited. Build a citation target list. Then invest in a tool to track progress at scale.
           </p>
-          <p className="text-gray-300 text-sm leading-relaxed">
-            If you need help with the strategy side — what content to create, how to structure it for AI citation, how to build entity authority — that is what GEO agencies like <strong className="text-emerald-400">Qlavo</strong> do. The tool tracks the problem. The strategy fixes it.
+          <p className="text-gray-300 text-sm leading-relaxed mb-6">
+            If you need help with the strategy and execution side — what content to create, how to fix entity signals, and how to show up in ChatGPT buyer answers — that is what <strong className="text-emerald-400">Qlavo</strong> does. The tool tracks the problem. The work fixes it.
           </p>
+          <Link to="/#audit" className="q-button">Get a free visibility audit →</Link>
         </div>
       </div>
     </div>

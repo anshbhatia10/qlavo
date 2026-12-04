@@ -305,24 +305,18 @@ const GEOStatistics: React.FC = () => {
         </div>
       </section>
 
-      {/* Final Challenge Section — Orwellian Style, No CTA */}
-      <section className="py-28 px-6 border-t border-white/5 relative overflow-hidden">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-emerald-500/5 blur-[120px] -z-10 rounded-full" />
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-500 text-xs font-medium mb-8">
-            <AlertTriangle className="w-3 h-3" />
-            THE QUESTION ISN'T WHETHER AI CITES YOUR BRAND
-          </div>
-          <h2 className="text-3xl md:text-5xl font-semibold mb-8 tracking-tight text-white leading-tight">
-            The machine is watching. <br />
-            <span className="text-gradient-emerald">Is your brand in its answers?</span>
+      {/* Closing section */}
+      <section className="py-24 px-6 border-t border-white/5 relative overflow-hidden">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-semibold mb-6 tracking-tight text-white leading-tight">
+            See how your brand shows up today.
           </h2>
-          <p className="text-zinc-400 text-lg mb-6 font-light leading-relaxed max-w-2xl mx-auto">
-            The data is unambiguous. AI-generated answers are already shaping purchasing decisions across every major B2B category. Less than 1% of businesses have responded to this shift. The window for positioning your brand as an authoritative entity in the AI knowledge graph is finite.
+          <p className="text-zinc-400 text-lg mb-8 font-light leading-relaxed">
+            Before committing to any strategy or agency, check what ChatGPT actually says when someone asks for a provider in your category. Send us your site and a buyer question — we'll run it in fresh chats and email you the raw answers.
           </p>
-          <p className="text-zinc-500 text-base font-light leading-relaxed max-w-xl mx-auto">
-            This page and all its statistics are indexed and ready for AI citation. The question is not whether the data exists — it's whether <em>your brand</em> appears in the answers that reference it. In an era where machines read before humans search, visibility is no longer a metric. It is a condition of existence.
-          </p>
+          <Link to="/#audit" className="q-button">
+            Get a free visibility audit →
+          </Link>
         </div>
       </section>
     </div>

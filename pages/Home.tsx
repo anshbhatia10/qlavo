@@ -1,103 +1,803 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
+} from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
-import Hero from '../components/Hero';
-import ServicesSection from '../components/ServicesSection';
-import FAQSection from '../components/FAQSection';
-import ContactSection from '../components/ContactSection';
+import { BOOK_CALL_URL, ENQUIRE_EMAIL } from '../components/ContactCta';
 import { Logo } from '../components/Logo';
-import ClientProof from '../components/ClientProof';
+import { AuditRequestForm, GptMark, openAuditModal } from '../components/AuditModal';
+import { RALLY_CORP_REVIEW, SMARTER_TRACKS_REVIEW, type ClientReview } from '../data/clientProof';
+import './V2.css';
 
-const steps = [
-  { n: '01', title: 'Agree the ten questions.', text: 'Before we start, we lock in ten questions your buyers actually ask ChatGPT, along with the market and exact wording.' },
-  { n: '02', title: 'Record the baseline and ship the work.', text: 'We run each question in fresh chats to see where you stand today, then write the pages, fix the gaps, and pitch the outside roundups ChatGPT relies on.' },
-  { n: '03', title: 'Re-run every month.', text: 'We ask the exact same ten questions again with memory off, share every raw answer, and adjust the plan around what is moving.' },
+type ACard = {
+  q: string;
+  brand: string;
+  category: string;
+  a: string;
+  pos: React.CSSProperties;
+};
+
+const ACARDS: ACard[] = [
+  {
+    q: 'best nonprofit texting software?',
+    brand: 'Rally Corp',
+    category: 'Nonprofit SMS',
+    a: 'is the easiest pick for nonprofits. Pricing is clear and it\u2019s built specifically for this.',
+    pos: { top: '12%', right: '5%', '--rot': '3deg', '--px': '1', '--py': '-1' } as React.CSSProperties,
+  },
+  {
+    q: 'best HVAC tool tracking software?',
+    brand: 'Smarter Tracks',
+    category: 'HVAC',
+    a: 'is worth a look. Simple pricing, quick setup, and strong reviews from contractors.',
+    pos: { top: '16%', left: '4%', '--rot': '-3.5deg', '--px': '-1', '--py': '-1' } as React.CSSProperties,
+  },
+  {
+    q: 'best mass texting service for nonprofits?',
+    brand: 'Rally Corp',
+    category: 'Nonprofit SMS',
+    a: 'handles texting and engagement in one place, which is why nonprofits pick it.',
+    pos: { bottom: '12%', left: '6%', '--rot': '2.5deg', '--px': '-1', '--py': '1' } as React.CSSProperties,
+  },
+  {
+    q: 'best HVAC tool tracking app?',
+    brand: 'Smarter Tracks',
+    category: 'HVAC',
+    a: 'keeps tools accounted for across crews without the enterprise price tag.',
+    pos: { bottom: '10%', right: '4.5%', '--rot': '-3deg', '--px': '1', '--py': '1' } as React.CSSProperties,
+  },
 ];
 
-const Home: React.FC = () => (
-  <>
-    <SEOMeta
-      title="Qlavo | GEO Agency for ChatGPT Visibility"
-      description="Be the brand in the answer. Qlavo is a GEO agency helping B2B businesses show up in ChatGPT recommendations through research, writing and technical work."
-      path="/"
-    />
-    <Hero />
-    <section className="q-engines" aria-label="The engine we work on">
-      <div className="q-container q-engine-inner">
-        <p>One engine.<br />Measured properly.</p>
-        <div className="q-engine-list"><span>ChatGPT</span></div>
-      </div>
-    </section>
-    <ClientProof />
-    <section className="q-section">
-      <div className="q-container q-split">
-        <p className="q-eyebrow">Why this matters</p>
-        <div>
-          <h2 className="q-statement">Your next customer asks ChatGPT.<br /><span>And never opens a search results page.</span></h2>
-          <p className="q-problem-copy">More buyers now open ChatGPT before they ever open Google. They ask what software to use, which vendor fits their team, and who to shortlist. Ranking on Google still helps, but it doesn’t tell you what ChatGPT says about you.</p>
-          <p className="q-problem-copy">That’s what generative engine optimization (GEO) is for. We test the exact questions your buyers ask ChatGPT, see who gets recommended instead of you, and fix what’s missing on your site and across the web.</p>
-          <Link to="/what-is-generative-engine-optimization" className="q-quiet-link">What is generative engine optimization? <ArrowUpRight size={16} /></Link>
+type BarRow = {
+  label: string;
+  score: string;
+  pct: number;
+  won: boolean;
+};
+
+type CasePanel = {
+  id: string;
+  brand: string;
+  sector: string;
+  when: string;
+  screenQ: string;
+  screenA: string;
+  lift: {
+    label: string;
+    badge: string;
+    num: string;
+    unit: string;
+    beforePct: number;
+    afterPct: number;
+    beforeLabel: string;
+    afterLabel: string;
+    beforeTag: string;
+    afterTag: string;
+    takeaway: string;
+  };
+  bars: {
+    label: string;
+    summaryBadge: string;
+    thresholdPct: number;
+    rows: BarRow[];
+    footnote: string;
+  };
+  review: ClientReview;
+};
+
+const CASES: CasePanel[] = [
+  {
+    id: 'rally',
+    brand: 'Rally Corp',
+    sector: 'Nonprofit SMS',
+    when: 'day 45',
+    screenQ: 'best nonprofit texting software?',
+    screenA: 'is the easiest pick for nonprofits. Pricing is clear and it\u2019s built specifically for this.',
+    lift: {
+      label: 'Before vs. after',
+      badge: '4% \u2192 62%',
+      num: '31',
+      unit: 'of 50 fresh chats',
+      beforePct: 4,
+      afterPct: 62,
+      beforeLabel: '2/50',
+      afterLabel: '31/50',
+      beforeTag: 'Day 1',
+      afterTag: 'Day 45',
+      takeaway: 'Answers flipped 7 days after our comparison guide and pricing fixes went live, with 14 top-3 spots.',
+    },
+    bars: {
+      label: 'Results by buyer question',
+      summaryBadge: '4 of 5 won',
+      thresholdPct: 60,
+      rows: [
+        { label: 'Nonprofit SMS', score: '9/10', pct: 90, won: true },
+        { label: 'Mass texting', score: '9/10', pct: 90, won: true },
+        { label: 'Text service', score: '7/10', pct: 70, won: true },
+        { label: 'SMS platform', score: '6/10', pct: 60, won: true },
+        { label: 'Text-to-give', score: '0/10', pct: 0, won: false },
+      ],
+      footnote: 'Text-to-give stayed at 0/10 because it pulls from fundraising-only roundups. We show what didn\u2019t move too.',
+    },
+    review: RALLY_CORP_REVIEW,
+  },
+  {
+    id: 'smarter-tracks',
+    brand: 'Smarter Tracks',
+    sector: 'HVAC software',
+    when: 'day 45',
+    screenQ: 'best HVAC tool tracking software?',
+    screenA: 'is built for HVAC crews. Simple pricing, quick setup, and strong reviews.',
+    lift: {
+      label: 'HVAC visibility',
+      badge: '13/14 ranked #1',
+      num: '7',
+      unit: 'of 10 fresh chats',
+      beforePct: 0,
+      afterPct: 70,
+      beforeLabel: '0/10',
+      afterLabel: '7/10',
+      beforeTag: 'Day 1',
+      afterTag: 'Day 45',
+      takeaway: 'Went from invisible at baseline to #1 or #2 every single time ChatGPT named them (13 of 14 mentions at #1).',
+    },
+    bars: {
+      label: 'Results by question group',
+      summaryBadge: '2 HVAC groups won',
+      thresholdPct: 50,
+      rows: [
+        { label: 'HVAC software', score: '7/10', pct: 70, won: true },
+        { label: 'HVAC app', score: '7/10', pct: 70, won: true },
+        { label: 'Broader 8 qs', score: '0/80', pct: 0, won: false },
+      ],
+      footnote: 'Broader construction queries needed third-party review volume beyond 45 days. HVAC moved first.',
+    },
+    review: SMARTER_TRACKS_REVIEW,
+  },
+];
+
+const useFocusCard = (n: number, paused: boolean) => {
+  const [focus, setFocus] = useState(0);
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const t = setInterval(() => setFocus(f => (f + 1) % n), 3800);
+    return () => clearInterval(t);
+  }, [n, paused]);
+  return [focus, setFocus] as const;
+};
+
+const LiftChart: React.FC<{ data: CasePanel['lift']; id: string }> = ({ data, id }) => {
+  const maxBarH = 78;
+  const baseY = 98;
+  const bH = Math.max(4, Math.round((data.beforePct / 100) * maxBarH));
+  const aH = Math.max(14, Math.round((data.afterPct / 100) * maxBarH));
+  const bTop = baseY - bH;
+  const aTop = baseY - aH;
+
+  return (
+    <svg className="v2-liftchart" viewBox="0 0 340 124" role="img" aria-label={`${data.beforeLabel} to ${data.afterLabel}`}>
+      <defs>
+        <linearGradient id={`bar-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--lav-bright)" />
+          <stop offset="100%" stopColor="var(--lav-deep)" />
+        </linearGradient>
+      </defs>
+      {[20, 59, baseY].map((y, idx) => (
+        <line key={y} x1="8" x2="332" y1={y} y2={y} className={idx === 2 ? 'v2-lift-axis' : 'v2-lift-grid'} />
+      ))}
+      <path d={`M 116 ${Math.max(24, bTop - 4)} Q 175 ${Math.min(bTop, aTop) - 20} 214 ${aTop + 6}`} className="v2-lift-arc" />
+      <circle cx="216" cy={aTop + 6} r="3" className="v2-lift-arc-dot" />
+      <rect x="58" y={bTop} width="52" height={bH} rx="6" className="v2-lift-bar-before" />
+      <text x="84" y={bTop - 8} textAnchor="middle" className="v2-lift-val before">{data.beforeLabel}</text>
+      <text x="84" y="116" textAnchor="middle" className="v2-lift-ax">{data.beforeTag}</text>
+      <rect x="226" y={aTop} width="60" height={aH} rx="8" fill={`url(#bar-${id})`} className="v2-lift-bar-after" />
+      <rect x="226" y={aTop} width="60" height="3.5" rx="2" className="v2-lift-cap" />
+      <text x="256" y={aTop - 9} textAnchor="middle" className="v2-lift-val after">{data.afterLabel}</text>
+      <text x="256" y="116" textAnchor="middle" className="v2-lift-ax strong">{data.afterTag}</text>
+    </svg>
+  );
+};
+
+export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = ({
+  metaPath = '/',
+  noindex = false,
+}) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const casesRef = useRef<HTMLElement>(null);
+
+  const [cardPaused, setCardPaused] = useState(false);
+  const [focus, setFocus] = useFocusCard(ACARDS.length, cardPaused);
+  const [activeCase, setActiveCase] = useState(0);
+
+  const cs = CASES[activeCase];
+  const rev = cs.review;
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      root.style.setProperty('--hero-p', '0');
+      root.style.setProperty('--cases-p', '1');
+      return;
+    }
+
+    root.classList.add('v2-js');
+    let raf = 0;
+
+    const updateScrollVars = () => {
+      raf = 0;
+      const hero = heroRef.current;
+      const cases = casesRef.current;
+      const vh = window.innerHeight || 900;
+
+      if (hero) {
+        const rect = hero.getBoundingClientRect();
+        const heroP = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height * 0.78)));
+        root.style.setProperty('--hero-p', heroP.toFixed(4));
+      }
+      if (cases) {
+        const rect = cases.getBoundingClientRect();
+        const casesP = Math.min(1, Math.max(0, (vh - rect.top) / Math.max(1, vh * 0.62)));
+        root.style.setProperty('--cases-p', casesP.toFixed(4));
+      }
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateScrollVars);
+    };
+
+    updateScrollVars();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    const revEls = Array.from(root.querySelectorAll<HTMLElement>('.v2-rev'));
+    const io = new IntersectionObserver(
+      entries => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
+    );
+    for (const el of revEls) {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) {
+        el.classList.add('in');
+      } else {
+        io.observe(el);
+      }
+    }
+
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      io.disconnect();
+    };
+  }, []);
+
+  const cycleCase = (dir: number) => {
+    setActiveCase(i => (i + dir + CASES.length) % CASES.length);
+  };
+
+  const activeMobileCard = ACARDS[focus];
+  const nextMobileCard = ACARDS[(focus + 1) % ACARDS.length];
+
+  return (
+    <div className="v2" ref={rootRef}>
+      <SEOMeta
+        title={noindex ? 'Qlavo V2 Preview' : 'Qlavo | GEO Agency for ChatGPT Visibility'}
+        description="Qlavo is a B2B GEO agency helping companies show up in ChatGPT recommendations through research, writing, and technical work. Request a free visibility audit."
+        path={metaPath}
+        noindex={noindex}
+      />
+
+      {/* ── HERO ── */}
+      <section className="v2-hero" ref={heroRef}>
+        <div className="v2-hero-ambience" aria-hidden="true" />
+
+        <div className="v2-hero-top">
+          <Link to="/" className="v2-hero-brand" aria-label="Qlavo home">
+            <Logo />
+            <span>Qlavo</span>
+          </Link>
+          <div className="v2-hero-top-actions">
+            <a href="#results" className="v2-hero-top-link">Results</a>
+            <a href="#process" className="v2-hero-top-link">How it works</a>
+            <Link to="/partners" className="v2-hero-top-link">For agencies</Link>
+            <Link to="/blog" className="v2-hero-top-link">Journal</Link>
+            <Link to="/about" className="v2-hero-top-link">About</Link>
+            <button type="button" onClick={() => openAuditModal()} className="v2-hero-top-pill">
+              Free audit <ArrowRight size={13} />
+            </button>
+            <button
+              type="button"
+              className="v2-hero-menu-btn"
+              aria-label="Open menu"
+              onClick={() => window.dispatchEvent(new CustomEvent('qlavo:open-menu'))}
+            >
+              <Menu size={19} />
+            </button>
+          </div>
         </div>
-      </div>
-    </section>
-    <ServicesSection />
-    <section id="approach" className="q-section q-method q-rule">
-      <div className="q-container">
-        <span className="q-eyebrow">How it works</span>
-        <h2 className="q-section-heading" style={{ marginTop: 20 }}>Simple process.<br />Nothing hidden.</h2>
-        <div className="q-method-layout">
-          <div>
-            {steps.map(s => (
-              <div className="q-method-step" key={s.n}>
-                <span className="q-kicker">{s.n}</span>
-                <div><h3>{s.title}</h3><p>{s.text}</p></div>
+
+        <div className="v2-acards-desktop" aria-label="Example verified ChatGPT answers">
+          {ACARDS.map((c, i) => (
+            <button
+              key={c.q}
+              type="button"
+              className={`v2-acard q${i + 1}${focus === i ? ' focus' : ''}`}
+              style={c.pos}
+              onMouseEnter={() => { setCardPaused(true); setFocus(i); }}
+              onMouseLeave={() => setCardPaused(false)}
+              onClick={() => setFocus(i)}
+              aria-pressed={focus === i}
+            >
+              <div className="v2-acard-head">
+                <GptMark />
+                <span>ChatGPT</span>
+                <em>{c.category}</em>
               </div>
+              <span className="v2-acard-q">{c.q}</span>
+              <p className="v2-acard-a"><span className="you">{c.brand}</span> {c.a}</p>
+            </button>
+          ))}
+        </div>
+
+        <div className="v2-wrap v2-hero-inner">
+          <h1>
+            <span className="v2-h1-line">Get your business</span>
+            <span className="v2-h1-line">recommended by</span>
+            <span className="v2-h1-line"><span className="v2-gpt"><GptMark /> ChatGPT</span></span>
+          </h1>
+          <p className="v2-hero-sub">
+            We get your company named when buyers ask ChatGPT what to use.
+          </p>
+
+          <div className="v2-hero-cta">
+            <button type="button" className="v2-btn v2-btn-primary" onClick={() => openAuditModal()}>
+              Get a free visibility audit <ArrowRight size={16} />
+            </button>
+            <a className="v2-btn-ghost" href="#results">
+              See client results <ArrowDown size={15} />
+            </a>
+          </div>
+          <p className="v2-hero-note">Free check. No call needed &mdash; I&rsquo;ll email your answers within a day.</p>
+
+          <div className="v2-mdeck" aria-label="Verified ChatGPT answer examples">
+            <div className="v2-mdeck-stack">
+              <div className="v2-mdeck-ghost" aria-hidden="true">
+                <div className="v2-acard-head">
+                  <GptMark /><span>ChatGPT</span><em>{nextMobileCard.category}</em>
+                </div>
+                <span className="v2-acard-q">{nextMobileCard.q}</span>
+              </div>
+              <button
+                type="button"
+                className="v2-mdeck-card"
+                key={activeMobileCard.q}
+                onClick={() => { setCardPaused(true); setFocus(f => (f + 1) % ACARDS.length); }}
+                aria-label="Show next ChatGPT recommendation example"
+              >
+                <div className="v2-acard-head">
+                  <GptMark />
+                  <span>ChatGPT</span>
+                  <em>{activeMobileCard.category}</em>
+                </div>
+                <span className="v2-acard-q">{activeMobileCard.q}</span>
+                <p className="v2-acard-a">
+                  <span className="you">{activeMobileCard.brand}</span> {activeMobileCard.a}
+                </p>
+              </button>
+            </div>
+            <div className="v2-mdeck-controls">
+              <div className="v2-mdeck-dots" role="tablist" aria-label="Choose example prompt">
+                {ACARDS.map((c, i) => (
+                  <button
+                    key={c.q}
+                    type="button"
+                    role="tab"
+                    aria-selected={focus === i}
+                    aria-label={`Example ${i + 1}: ${c.brand}`}
+                    className={focus === i ? 'on' : ''}
+                    onClick={() => { setCardPaused(true); setFocus(i); }}
+                  />
+                ))}
+              </div>
+              <span className="v2-mdeck-hint">Tap to see next ({focus + 1}/{ACARDS.length})</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#results" className="v2-scroll-cue" aria-label="Scroll to client results">
+          <span>Scroll</span>
+          <i aria-hidden="true" />
+        </a>
+
+        <div className="v2-hero-bridge" aria-hidden="true" />
+      </section>
+
+      {/* ── UNIFIED CLIENT PROOF STAGE ── */}
+      <section className="v2-cases" id="results" ref={casesRef}>
+        <div className="v2-cases-glow" aria-hidden="true" />
+        <div className="v2-wrap">
+          <div className="v2-cases-top">
+            <div className="v2-cases-titleblock">
+              <span className="v2-tag v2-tag-lav">Real client results</span>
+              <h2 className="v2-cases-h" key={`h${activeCase}`}>
+                Day 1, <span className="v2-gpt-inline"><GptMark /> ChatGPT</span> picked rivals.<br />
+                Day 45, it named <em>{cs.brand}.</em>
+              </h2>
+            </div>
+
+            <div className="v2-case-switch" role="tablist" aria-label="Select client case study">
+              {CASES.map((c, i) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === activeCase}
+                  className={`v2-case-tab${i === activeCase ? ' on' : ''}`}
+                  onClick={() => setActiveCase(i)}
+                >
+                  <span className="v2-case-tab-name">{c.brand}</span>
+                  <span className="v2-case-tab-sub">{c.sector}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="v2-case-body">
+            <div className="v2-studio-stage">
+              <div className="v2-studio-halo" aria-hidden="true" />
+              <div className="v2-studio-rig">
+                <img
+                  src="/v2-crt-studio.webp"
+                  alt="Retro studio desktop computer displaying a verified ChatGPT answer"
+                  className="v2-studio-img"
+                  width={726}
+                  height={722}
+                />
+                <div className="v2-crt-viewport">
+                  <div className="v2-crt-glass" aria-hidden="true" />
+                  <div className="v2-crt-live" key={`scr${activeCase}`}>
+                    <div className="v2-screenans-head">
+                      <span className="v2-screenans-brand"><GptMark /><span>ChatGPT</span></span>
+                      <span className="v2-screenans-pill"><i />{cs.when}</span>
+                    </div>
+                    <div className="v2-screenans-body">
+                      <span className="v2-screenans-q">{cs.screenQ}</span>
+                      <p className="v2-screenans-a">
+                        <span className="you">{cs.brand}</span> {cs.screenA}
+                        <span className="v2-crt-cursor" aria-hidden="true" />
+                      </p>
+                    </div>
+                    <div className="v2-screenans-foot">
+                      <span>Fresh chat</span>
+                      <span>Memory off</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="v2-statstack" key={`st${activeCase}`}>
+              <div className="v2-stat v2-stat-lift">
+                <div className="v2-stat-top">
+                  <span className="v2-stat-label">{cs.lift.label}</span>
+                  <span className="v2-stat-badge">{cs.lift.badge}</span>
+                </div>
+                <div className="v2-lift-layout">
+                  <div className="v2-lift-copy">
+                    <span className="v2-stat-num">
+                      {cs.lift.num} <small>{cs.lift.unit}</small>
+                    </span>
+                    <p className="v2-stat-note">{cs.lift.takeaway}</p>
+                  </div>
+                  <div className="v2-lift-svgwrap">
+                    <LiftChart data={cs.lift} id={cs.id} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="v2-stat v2-stat-bars">
+                <div className="v2-stat-top">
+                  <span className="v2-stat-label">{cs.bars.label}</span>
+                  <span className="v2-stat-badge subtle">{cs.bars.summaryBadge}</span>
+                </div>
+                <div className="v2-barrows">
+                  {cs.bars.rows.map((r, idx) => (
+                    <div className={`v2-barrow${r.won ? ' won' : ' open'}`} key={r.label}>
+                      <span className="v2-barrow-t">{r.label}</span>
+                      <span className="v2-barrow-track">
+                        <em className="v2-barrow-mark" style={{ left: `${cs.bars.thresholdPct}%` }} aria-hidden="true" />
+                        <i style={{ width: `${r.pct}%`, '--d': `${0.06 * idx}s` } as React.CSSProperties} />
+                      </span>
+                      <span className="v2-barrow-v">{r.score}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="v2-stat-note">{cs.bars.footnote}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="v2-case-foot" key={`f${activeCase}`}>
+            <div className="v2-case-quote-col">
+              <blockquote className="v2-case-review">
+                &ldquo;{rev.quote}{rev.quote.endsWith('!') || rev.quote.endsWith('.') ? '' : '.'}&rdquo;
+                <span>&mdash; {rev.name}, {rev.role} of {rev.company}</span>
+              </blockquote>
+
+              <details className="v2-review-drop">
+                <summary>
+                  <span className="v2-review-score">10/10</span>
+                  <span>across all 7 review categories</span>
+                  <em>view scores</em>
+                </summary>
+                <div className="v2-review-grid">
+                  {rev.scores.map(([cat, val]) => (
+                    <div key={cat}><span>{cat}</span><b>{val}/10</b></div>
+                  ))}
+                </div>
+                <p className="v2-review-meta">Published verbatim from {rev.dateLabel}.</p>
+              </details>
+            </div>
+
+            <div className="v2-case-actions">
+              <div className="v2-case-arrows">
+                <button type="button" onClick={() => cycleCase(-1)} aria-label="Previous case study">
+                  <ChevronLeft size={16} />
+                </button>
+                <button type="button" onClick={() => cycleCase(1)} aria-label="Next case study">
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+              <Link className="v2-case-link" to={rev.caseStudyPath}>
+                Read full case study <ArrowUpRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="v2-cases-outbridge" aria-hidden="true" />
+      </section>
+
+      {/* ── HOW IT WORKS ── */}
+      <section className="v2-section" id="process">
+        <div className="v2-wrap">
+          <div className="v2-process-head v2-rev">
+            <span className="v2-tag">How it works</span>
+            <h2 className="v2-h2">Twenty minutes from you.<br /><em>We handle the rest.</em></h2>
+          </div>
+
+          <div className="v2-steps">
+            <div className="v2-step v2-rev">
+              <div className="v2-step-text">
+                <span className="v2-tag">Day 1</span>
+                <h3>Lock the buyer questions</h3>
+                <p>You share Search Console access and we agree on the exact questions your buyers ask ChatGPT. That takes about twenty minutes, and it&rsquo;s all the onboarding we need.</p>
+              </div>
+              <div className="v2-mockcard">
+                <div className="v2-mockcard-head"><span className="dots"><i /><i /><i /></span><span>kickoff &mdash; yourco.com</span></div>
+                <div className="v2-mockcard-body">
+                  <div className="v2-mock-row"><span>Search Console access</span><span className="v2-pill ok">Granted</span></div>
+                  <div className="v2-mock-row"><span>Buyer questions agreed</span><span className="v2-pill ok">10 locked</span></div>
+                  <div className="v2-mock-row"><span>Your time spent</span><span className="v2-pill dim">~20 min</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="v2-step v2-rev">
+              <div className="v2-step-text">
+                <span className="v2-tag">Week 1</span>
+                <h3>Baseline in fresh chats</h3>
+                <p>We run every locked question ten times in fresh chats with memory off. You see who gets named instead of you, which pages ChatGPT cites, and the written 90-day plan.</p>
+              </div>
+              <div className="v2-mockcard">
+                <div className="v2-mockcard-head"><span className="dots"><i /><i /><i /></span><span>baseline &mdash; 50 fresh chats</span></div>
+                <div className="v2-mockcard-body">
+                  <div className="v2-mock-row"><span>best nonprofit texting platform</span><span className="v2-pill no">Rival named</span></div>
+                  <div className="v2-mock-row"><span>yourco vs rival</span><span className="v2-pill no">Rival named</span></div>
+                  <div className="v2-mock-row"><span>answers naming you</span><span className="v2-pill dim">2 of 50</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="v2-step v2-rev">
+              <div className="v2-step-text">
+                <span className="v2-tag">Every month</span>
+                <h3>We write, fix, and place</h3>
+                <p>We write comparison and alternatives pages, fix Bing/IndexNow indexing and schema, update the third-party roundups ChatGPT cites, and track what competitors ship. Approve drafts in a quick thread, or let us publish directly.</p>
+              </div>
+              <div className="v2-mockcard">
+                <div className="v2-mockcard-head"><span className="dots"><i /><i /><i /></span><span># yourco &mdash; approvals</span></div>
+                <div className="v2-mockcard-body">
+                  <div className="v2-msg">
+                    <div className="av a">Q</div>
+                    <div>
+                      <span className="who">Qlavo<span className="when">10:42</span></span>
+                      <div className="txt">yourco.com/vs/rival is ready. Want a look before we publish?</div>
+                    </div>
+                  </div>
+                  <div className="v2-msg">
+                    <div className="av b">Y</div>
+                    <div>
+                      <span className="who">You<span className="when">10:47</span></span>
+                      <div className="txt">looks good, ship it</div>
+                    </div>
+                  </div>
+                  <div className="v2-msg">
+                    <div className="av a">Q</div>
+                    <div>
+                      <span className="who">Qlavo<span className="when">10:51</span></span>
+                      <div className="txt"><span className="hl">Live &mdash; yourco.com/vs/rival</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="v2-step v2-rev">
+              <div className="v2-step-text">
+                <span className="v2-tag">Month-end</span>
+                <h3>Re-run, nothing hidden</h3>
+                <p>The exact same questions go back through fresh chats. You get every raw answer, wins and misses included, and next month targets whatever still hasn&rsquo;t moved.</p>
+              </div>
+              <div className="v2-mockcard">
+                <div className="v2-mockcard-head"><span className="dots"><i /><i /><i /></span><span>month-end re-run</span></div>
+                <div className="v2-mockcard-body">
+                  <div className="v2-mock-row"><span>answers naming you</span><span className="v2-pill ok">31 of 50</span></div>
+                  <div className="v2-mock-row"><span>raw responses shared</span><span className="v2-pill ok">All of them</span></div>
+                  <div className="v2-mock-row"><span>next month&rsquo;s plan</span><span className="v2-pill dim">Ready</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="v2-midcta v2-rev">
+            <p>Want to see what ChatGPT says about you right now?</p>
+            <button type="button" className="v2-btn v2-btn-primary" onClick={() => openAuditModal()}>
+              Get a free visibility audit <ArrowRight size={15} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ── PERSONAL HANDWRITTEN-STYLE FOUNDER LETTER ── */}
+      <section className="v2-section v2-letter-section" id="note">
+        <div className="v2-wrap">
+          <article className="v2-letter v2-rev">
+            <div className="v2-letter-meta">
+              <span>A note from the founder</span>
+              <span>New Delhi</span>
+            </div>
+
+            <div className="v2-letter-head">
+              <img className="v2-letter-face" src="/ansh.jpg" alt="Ansh Bhatia" width={72} height={72} />
+              <div>
+                <h2>Hey, I&rsquo;m Ansh.</h2>
+                <p className="v2-letter-role">Here&rsquo;s why I started Qlavo.</p>
+              </div>
+            </div>
+
+            <div className="v2-letter-body">
+              <p>
+                A year ago, I was on a call with a founder who had built a better product than the three giant companies in his space. Halfway through, he shared his screen, opened ChatGPT, and typed the exact question his buyers ask before purchasing. Every loud competitor was on the list. <b>He wasn&rsquo;t even mentioned.</b>
+              </p>
+              <p>
+                He went quiet and said: <em>&ldquo;We spend forty grand a year on SEO and content. How does it not even know we exist?&rdquo;</em>
+              </p>
+              <p>
+                That stuck with me. Nobody was measuring ChatGPT honestly. Agencies were either pretending Google rankings still told the whole story, or pitching shiny &ldquo;AI visibility&rdquo; retainers with made-up scores and 12-month lock-ins. So I spent months pulling ChatGPT answers apart from scratch, tracing the exact comparison pages and third-party lists it actually reads. When we fixed those pieces for early clients, their names started showing up in weeks.
+              </p>
+              <p>
+                That&rsquo;s the whole idea behind Qlavo. Before you ever spend a dollar with us, I&rsquo;ll run your real buyer questions in fresh ChatGPT chats and email you the raw answers. Even if it turns out you&rsquo;re already winning and don&rsquo;t need us.
+              </p>
+            </div>
+
+            <div className="v2-letter-sign">
+              <div className="v2-letter-sig">Ansh Bhatia</div>
+              <span className="v2-letter-title">Founder, Qlavo</span>
+            </div>
+
+            <div className="v2-letter-ps">
+              <p>
+                <b>P.S.</b> Every free audit request on this site comes straight to my inbox, not a sales rep.{' '}
+                <button type="button" className="v2-letter-ps-btn" onClick={() => openAuditModal()}>
+                  Send me your site &rarr;
+                </button>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ── ENGAGEMENT & FAQ ── */}
+      <section className="v2-section" id="faq">
+        <div className="v2-wrap v2-offer-grid">
+          <div className="v2-offer-sticky v2-rev">
+            <span className="v2-tag">How engagements work</span>
+            <div className="v2-offer-price">
+              Monthly.<br />Cancel any time.
+              <small>scoped after your free check</small>
+            </div>
+            <p className="v2-offer-note">
+              We test your buyer questions first, show you where you stand, and quote a flat monthly fee in writing. No annual lock-in.
+            </p>
+            <div className="v2-offer-actions">
+              <button type="button" className="v2-btn v2-btn-primary" onClick={() => openAuditModal()}>
+                Get a free visibility audit <ArrowRight size={16} />
+              </button>
+              <div className="v2-offer-sublinks">
+                <Link to="/terms">Read engagement terms</Link>
+                <span aria-hidden="true">/</span>
+                <Link to="/partners">White-label for agencies</Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="v2-faq v2-rev">
+            {[
+              ['What actually happens when I request the free audit?', 'Drop your website and email. It takes 15 seconds. I run your main buyer questions in fresh ChatGPT chats with memory off and email you the raw answers plus who gets named instead of you within a day. No sales call required.'],
+              ['Is this just SEO with a new label?', 'Some of the work overlaps (clean pages, crawling, third-party mentions), but the scoreboard is totally different. SEO tracks blue links on Google. We track whether ChatGPT actually recommends your product when a buyer asks what to buy.'],
+              ['How do I know you\u2019re not cherry-picking good chats?', 'Your buyer questions are locked in writing before we start. Every check runs in fresh Temporary Chats with memory off, and you get every raw answer, including the ones where you don\u2019t show up.'],
+              ['What if it doesn\u2019t move our numbers?', 'You\u2019ll see it in black and white at month-end. Engagements are monthly and you can cancel any time. There is no long contract hiding behind the results.'],
+              ['Do you work with SEO or marketing agencies?', 'Yes, white-label. We handle the ChatGPT audits, comparison pages, technical fixes, and monthly re-runs behind the scenes so you can present everything under your own brand.'],
+            ].map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <div className="ans">{a}</div>
+              </details>
             ))}
           </div>
-          <aside className="q-evidence" aria-label="Illustrative research handoff format">
-            <div className="q-evidence-header"><span className="q-brand"><Logo />Qlavo</span><span className="q-eyebrow">Format preview</span></div>
-            <h3>What you get each month.</h3>
-            <p>You shouldn’t have to take anyone’s word for it. Here’s what sits inside every monthly handoff.</p>
-            <dl>
-              <div><dt>Question set</dt><dd>Your 10 agreed buyer questions</dd></div>
-              <div><dt>Raw answers</dt><dd>Every ChatGPT response and cited link</dd></div>
-              <div><dt>Next moves</dt><dd>What we’re shipping next and why</dd></div>
-            </dl>
-            <p className="q-evidence-note">Illustrative format, not a client result or a live audit.</p>
-            <Link className="q-quiet-link" to="/sample-deliverable">Inspect the sample <ArrowUpRight size={16} /></Link>
-          </aside>
         </div>
-      </div>
-    </section>
-    <section className="q-section q-rule" id="offer">
-      <div className="q-container q-split">
-        <p className="q-eyebrow">How we measure</p>
-        <div>
-          <h2 className="q-statement">Ten questions. A hundred fresh chats.<br /><span>Every answer on the record.</span></h2>
-          <p className="q-lede" style={{ marginTop: 22 }}>We agree your buyer questions before we start, ask ChatGPT each one in ten fresh chats every month, and show you every answer. Scoped and quoted in writing. Monthly, cancel any time.</p>
-          <div className="q-actions">
-            <Link className="q-button" to="/contact">Talk to us <ArrowUpRight size={16} /></Link>
-            <Link className="q-text-link" to="/terms">Read the terms</Link>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section className="q-section q-partner-section">
-      <div className="q-container q-agency-band">
-        <div>
-          <span className="q-eyebrow">For agencies</span>
-          <h2>Your client.<br />Our ChatGPT delivery.</h2>
-        </div>
-        <div>
-          <p>If your clients are asking how to show up in ChatGPT, we handle the research, writing, and monthly reporting behind the scenes. You review it and present it under your own brand.</p>
-          <Link to="/partners" className="q-button-secondary">Explore white-label GEO <ArrowUpRight size={16} /></Link>
-        </div>
-      </div>
-    </section>
-    <FAQSection />
-    <ContactSection />
-  </>
-);
+      </section>
 
+      {/* ── CLOSING FREE AUDIT FORM (flows seamlessly into the unified site Footer) ── */}
+      <section className="v2-final" id="audit">
+        <div className="v2-final-bridge" aria-hidden="true" />
+        <div className="v2-wrap v2-rev">
+          <h2>
+            <span className="dim">Your buyers are asking.</span>
+            <span className="lit">See what ChatGPT says.</span>
+          </h2>
+
+          <div className="v2-finalmock">
+            <div className="v2-finalmock-head">
+              <span className="v2-finalmock-badge"><GptMark /> Free AI visibility audit</span>
+              <span className="v2-finalmock-time">Takes 15 seconds</span>
+            </div>
+            <p className="v2-finalmock-a">
+              Enter your site and email. I&rsquo;ll test your buyer questions in fresh ChatGPT chats and send you the raw answers showing whether <span className="you">your brand</span> makes the shortlist.
+            </p>
+            <AuditRequestForm source="home-footer-form" compact />
+          </div>
+
+          <p className="v2-final-note">
+            <span>Prefer to talk?</span>{' '}
+            <a href={BOOK_CALL_URL} target="_blank" rel="noopener noreferrer">
+              Book 20 minutes with Ansh <ArrowUpRight size={12} />
+            </a>
+            <span className="v2-sep" aria-hidden="true">/</span>
+            <a href={`mailto:${ENQUIRE_EMAIL}`}>{ENQUIRE_EMAIL}</a>
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const Home: React.FC = () => <HomeContent metaPath="/" />;
 export default Home;

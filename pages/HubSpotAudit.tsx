@@ -5,7 +5,7 @@ import SEOMeta from '../components/SEOMeta';
 
 const HubSpotAudit: React.FC = () => {
   return (
-    <div className="bg-white min-h-screen pt-20">
+    <div className="min-h-screen pt-16">
       <SEOMeta
         title="HubSpot GEO Audit 2026 — AI Visibility Analysis | Qlavo Blog"
         description="A detailed GEO audit of HubSpot's AI search presence. See how a major B2B brand performs in ChatGPT, Gemini, and Perplexity."
@@ -47,9 +47,9 @@ const HubSpotAudit: React.FC = () => {
       </script>
 
       <div className="max-w-4xl mx-auto px-6 py-12">
-        <Link to="/geo-resources" className="inline-flex items-center gap-2 text-zinc-500 hover:text-black transition-colors mb-8 group">
+        <Link to="/blog" className="inline-flex items-center gap-2 text-zinc-500 hover:text-black transition-colors mb-8 group">
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          Back to Resources
+          Back to Journal
         </Link>
 
         <article className="qlavo-article-wrapper">
@@ -118,7 +118,7 @@ const HubSpotAudit: React.FC = () => {
             <section>
               <h2 className="text-2xl font-bold text-black mb-6">Dimension 4: Entity Consistency (8/10)</h2>
               <p>
-                Strong brand-level consistency. We verified they link to their **Wikidata** entity in their homepage schema — a sophisticated move that anchors their identity for LLM training sets. Their only weakness is product-category fragmentation across different hubs.
+                Strong brand-level consistency. We verified they link to their <strong>Wikidata</strong> entity in their homepage schema — a sophisticated move that anchors their identity for LLM training sets. Their only weakness is product-category fragmentation across different hubs.
               </p>
             </section>
 
@@ -130,12 +130,12 @@ const HubSpotAudit: React.FC = () => {
             </section>
 
             <section className="bg-black text-white p-8 rounded-3xl mt-16">
-              <h2 className="text-2xl font-bold mb-6">Does your brand stand a chance?</h2>
+              <h2 className="text-2xl font-bold mb-6">Want to see what ChatGPT says about your brand?</h2>
               <p className="text-zinc-400 mb-8">
-                If an SEO giant like HubSpot has schema gaps, your business likely does too. These gaps are your biggest opportunity to leapfrog competitors in AI search results.
+                Even enterprise brands have visibility gaps. Send us your site and a buyer question — we'll test it in fresh chats and email you the raw answers.
               </p>
-              <Link to="/geo-calculator" className="inline-flex items-center gap-2 px-8 py-3 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-all">
-                Run Your Free GEO Audit
+              <Link to="/#audit" className="q-button">
+                Get a free visibility audit →
               </Link>
             </section>
           </div>

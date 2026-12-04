@@ -1,7 +1,8 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
 import { BookCallButton, EnquireButton } from '../components/ContactCta';
+import { openAuditModal } from '../components/AuditModal';
 import { OFFER } from '../data/offer';
 import './Commercial.css';
 
@@ -111,7 +112,7 @@ export default function Terms() {
 
     <section className="q-container q-section q-rule cm-split">
       <div><p className="q-eyebrow">The plan itself</p><h2 className="q-section-heading">What the fee buys.</h2><p className="cm-muted">The questions, the baseline, the pages and the monthly report — all in one monthly engagement.</p></div>
-      <div className="cm-actions"><Link className="q-button" to="/contact">Talk to us <span aria-hidden="true">↗</span></Link><EnquireButton className="q-button-secondary" label="Ask about a term" topic="the terms" /></div>
+      <div className="cm-actions"><button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button><EnquireButton className="q-button-secondary" label="Ask about a term" topic="the terms" /></div>
     </section>
   </div>;
 }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SEOMeta from '../components/SEOMeta';
 import { CheckCircle, XCircle, MessageSquare, TrendingUp, AlertTriangle } from 'lucide-react';
 
@@ -162,12 +163,13 @@ const RedditIsGeoWorthIt: React.FC = () => {
 
         <div className="bg-gradient-to-br from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-xl p-8">
           <h2 className="text-xl font-bold mb-4">Our Take</h2>
-          <p className="text-gray-300 text-sm leading-relaxed mb-4">
-            <strong className="text-emerald-400">Qlavo</strong> believes GEO is worth it for B2B SaaS targeting US/EU markets — but only with the right expectations. 60-90 days to first results. Transparent measurement. No vanity dashboards. If your buyers use AI, the question is not whether to invest, but how much and how fast.
+          <p className="text-gray-300 text-sm leading-relaxed mb-5">
+            <strong className="text-emerald-400">Qlavo</strong> believes GEO is worth it for B2B companies whose buyers already ask ChatGPT for vendor recommendations — with realistic expectations, raw chat evidence, and zero vanity dashboards. Before deciding whether to invest, test your real buyer questions and see what ChatGPT says today.
           </p>
-          <p className="text-gray-400 text-sm">
-            Contact: info@qlavo.in
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/#audit" className="q-button">Get a free visibility audit →</Link>
+            <a href="mailto:ansh@qlavo.co.in" className="text-gray-400 text-sm underline">ansh@qlavo.co.in</a>
+          </div>
         </div>
       </div>
     </div>

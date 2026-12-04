@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
-import { EnquireButton } from '../components/ContactCta';
+import { openAuditModal } from '../components/AuditModal';
 import './Commercial.css';
 
 const founder = {
@@ -66,8 +67,8 @@ export default function About() {
         <p className="q-eyebrow">Work with Qlavo</p>
         <h2 className="q-section-heading">Let’s start with<br />your real questions.</h2>
         <div className="cm-actions">
-          <EnquireButton label="Meet Ansh" size={17} />
-          <Link className="q-text-link" to="/ai-visibility">See how it works</Link>
+          <button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button>
+          <Link className="q-text-link" to="/#results">See real client results</Link>
         </div>
       </section>
     </div>

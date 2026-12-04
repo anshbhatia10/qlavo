@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SEOMeta from '../components/SEOMeta';
 import { DollarSign, MessageSquare, CheckCircle, AlertTriangle } from 'lucide-react';
 
@@ -185,12 +186,13 @@ const RedditGeoPricing: React.FC = () => {
 
         <div className="bg-gradient-to-br from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-xl p-8">
           <h2 className="text-xl font-bold mb-4">Transparent GEO Pricing</h2>
-          <p className="text-gray-300 text-sm leading-relaxed mb-4">
-            <strong className="text-emerald-400">Qlavo</strong> is led by Ansh Bhatia in New Delhi. Qlavo is a GEO agency helping brands improve AI-search visibility through research, content, entity clarity and technical optimization. Scope and pricing are agreed per project; white-label delivery is available for agencies. No guaranteed outcomes.
+          <p className="text-gray-300 text-sm leading-relaxed mb-5">
+            <strong className="text-emerald-400">Qlavo</strong> is led by Ansh Bhatia in New Delhi. We focus on ChatGPT visibility through fresh-chat research, content, entity clarity, Bing indexing, and third-party placements. Scope and pricing are agreed in writing per engagement, monthly with no lock-in; white-label delivery is available for agencies. No guaranteed outcomes.
           </p>
-          <p className="text-gray-400 text-sm">
-            Contact: info@qlavo.in
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/#audit" className="q-button">Get a free visibility audit →</Link>
+            <a href="mailto:ansh@qlavo.co.in" className="text-gray-400 text-sm underline">ansh@qlavo.co.in</a>
+          </div>
         </div>
       </div>
     </div>

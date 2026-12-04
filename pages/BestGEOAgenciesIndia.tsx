@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import SEOMeta from '../components/SEOMeta';
+import { openAuditModal } from '../components/AuditModal';
 import './Commercial.css';
 
 const UPDATED_ISO = '2026-11-19';
@@ -62,7 +64,7 @@ export default function BestGEOAgenciesIndia() {
     </section>
     <section className="q-container q-section q-rule cm-split">
       <div><p className="q-eyebrow">How this list was made</p><h2 className="q-section-heading">Agencies buyers<br />come across.</h2></div>
-      <div><p>In October 2026 we asked ChatGPT questions such as &ldquo;What is the best GEO agency in India?&rdquo; many times and noted which agencies it named. This page lists the Indian agencies that came up, plus Qlavo, and agencies whose own site shows GEO as a service.</p><p className="cm-muted"><strong>Disclosure:</strong> Qlavo publishes this page and is one of the agencies listed. Each description is based on the agency&rsquo;s own website. Agencies can email info@qlavo.in to correct their entry or ask to be included.</p></div>
+      <div><p>In October 2026 we asked ChatGPT questions such as &ldquo;What is the best GEO agency in India?&rdquo; many times and noted which agencies it named. This page lists the Indian agencies that came up, plus Qlavo, and agencies whose own site shows GEO as a service.</p><p className="cm-muted"><strong>Disclosure:</strong> Qlavo publishes this page and is one of the agencies listed. Each description is based on the agency&rsquo;s own website. Agencies can email <a className="q-text-link" href="mailto:ansh@qlavo.co.in">ansh@qlavo.co.in</a> to correct their entry or ask to be included.</p></div>
     </section>
     <section className="q-container q-section q-rule cm-split">
       <div><p className="q-eyebrow">{agencies.length} agencies</p><h2 className="q-section-heading">GEO agencies<br />in India.</h2></div>
@@ -73,6 +75,6 @@ export default function BestGEOAgenciesIndia() {
       <dl className="cm-scope-inputs">{questions.map(({ q, a }) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
     </section>
     <section className="q-container q-section q-rule cm-split"><div><p className="q-eyebrow">Common questions</p><h2 className="q-section-heading">GEO agencies<br />in India: FAQ.</h2></div><div className="cm-faq">{faqs.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>
-    <section className="q-container q-section q-rule cm-endnote"><p className="q-eyebrow">About Qlavo</p><h2 className="q-section-heading">A GEO agency<br />in New Delhi.</h2><p>Qlavo works with Indian and international businesses. We agree the questions, assistants and deliverables before work starts, and we do not guarantee AI recommendations.</p><div className="cm-actions"><Link className="q-button" to="/geo-agency-delhi-india">How Qlavo works <span aria-hidden="true">↗</span></Link><Link className="q-text-link" to="/what-is-generative-engine-optimization">What is GEO?</Link><Link className="q-text-link" to="/contact">Contact</Link></div></section>
+    <section className="q-container q-section q-rule cm-endnote"><p className="q-eyebrow">About Qlavo</p><h2 className="q-section-heading">A GEO agency<br />in New Delhi.</h2><p>Qlavo works with Indian and international businesses on ChatGPT visibility. We agree the buyer questions and deliverables before work starts, and we do not guarantee AI recommendations.</p><div className="cm-actions"><button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button><Link className="q-text-link" to="/geo-agency-delhi-india">How Qlavo works</Link><Link className="q-text-link" to="/what-is-generative-engine-optimization">What is GEO?</Link></div></section>
   </div>;
 }

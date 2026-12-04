@@ -172,7 +172,7 @@ const GEOResources: React.FC = () => (
           <h2>Why acting now matters</h2>
           <p>A baseline gives you something more useful than a prediction: a record of how your business is represented today. If prospective buyers use AI assistants in your category, inaccurate descriptions or missing source material are worth investigating. The scale of that opportunity depends on your audience and should not be assumed from broad adoption figures.</p>
           <p>There is no guaranteed first-mover advantage or permanent place in an answer. Start with a bounded review, correct clear problems, and track the same questions over time. Combine those observations with customer conversations, analytics, and qualified enquiries before deciding whether to expand the work.</p>
-          <p>If you need support defining the scope, explore our <Link className="q-text-link" to="/ai-visibility">AI visibility service</Link>. For dated perspectives and longer editorial discussions, browse the <Link className="q-text-link" to="/blog">Qlavo Journal</Link>.</p>
+          <p>If you need support defining the scope, see <Link className="q-text-link" to="/#process">how our monthly work runs</Link>. For dated perspectives and longer editorial discussions, browse the <Link className="q-text-link" to="/blog">Qlavo Journal</Link>.</p>
         </section>
 
         <aside className="ed-archive" aria-labelledby="archive-heading">
@@ -188,7 +188,7 @@ const GEOResources: React.FC = () => (
 
     <section className="q-container q-section q-rule ed-closing" aria-labelledby="resource-next">
       <div><p className="q-eyebrow">A useful next step</p><h2 id="resource-next" className="q-section-heading">Turn questions into a clear scope.</h2></div>
-      <div><p className="ed-muted">Discuss your business, the questions you want to investigate, and the evidence a useful review would need. The discovery conversation is free; project work is scoped separately.</p><Link className="q-button" to="/contact">Book a discovery call <span aria-hidden="true">↗</span></Link><Link className="q-text-link ed-follow-link" to="/ai-visibility">Explore AI visibility services</Link></div>
+      <div><p className="ed-muted">Want to see what ChatGPT currently says about your brand before deciding what to change? Request a free visibility check and we&rsquo;ll email you the raw answers.</p><Link className="q-button" to="/#audit">Get a free visibility audit <span aria-hidden="true">&rarr;</span></Link><Link className="q-text-link ed-follow-link" to="/contact">Or book a call</Link></div>
     </section>
   </div>
 );

@@ -132,11 +132,7 @@ const GEOSignals: React.FC = () => {
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-b from-emerald-500/10 to-transparent blur-[120px] -z-10 rounded-full" />
         <div className="max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium mb-8">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            MARCH 2026 UPDATE
+            MAY 2026 UPDATE
           </div>
           <h1 className="text-5xl md:text-7xl font-semibold tracking-tighter mb-8 bg-gradient-to-b from-white to-zinc-500 bg-clip-text text-transparent">
             Top 7 GEO Signals <br />for B2B Brands.
@@ -152,11 +148,11 @@ const GEOSignals: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           <div className="space-y-16">
             {signals.map((signal) => (
-              <div key={signal.id} className="relative group">
-                <div className="absolute -left-4 md:-left-12 top-0 text-zinc-800 text-6xl md:text-8xl font-bold font-mono group-hover:text-zinc-700 transition-colors">
+              <div key={signal.id} className="relative group pl-0 md:pl-20">
+                <div className="hidden md:block absolute left-0 top-0 text-5xl font-bold font-mono opacity-20 select-none pointer-events-none">
                   {signal.id}
                 </div>
-                <div className="relative pl-6 md:pl-16">
+                <div className="relative">
                   <div className="flex items-center gap-3 mb-4">
                     <signal.icon className="w-6 h-6 text-emerald-500" />
                     <h2 className="text-2xl md:text-3xl font-medium">{signal.title}</h2>
@@ -165,7 +161,7 @@ const GEOSignals: React.FC = () => {
                     {signal.desc}
                   </p>
                   <div className="p-5 rounded-2xl bg-zinc-900/50 border border-white/5 flex gap-4 items-start">
-                    <div className="mt-1 px-1.5 py-0.5 rounded bg-white text-[8px] text-black font-bold uppercase tracking-tighter">Action</div>
+                    <span className="mt-1 px-2 py-0.5 rounded-full border border-white/15 text-[10px] text-white font-mono uppercase tracking-wider shrink-0">Action</span>
                     <p className="text-sm text-zinc-500 italic">
                       {signal.action}
                     </p>
@@ -196,16 +192,16 @@ const GEOSignals: React.FC = () => {
       <section className="py-32 px-6 text-center border-t border-white/5 relative overflow-hidden">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-emerald-500/5 blur-[100px] -z-10 rounded-full" />
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl md:text-5xl font-semibold mb-8 tracking-tight">Stop being invisible to AI agents.</h2>
+          <h2 className="text-3xl md:text-5xl font-semibold mb-6 tracking-tight">See what ChatGPT says about your brand.</h2>
           <p className="text-zinc-400 text-lg mb-10 font-light">
-            We specialize in deep technical Generative Engine Optimization. Let's audit your brand's AI persona today.
+            Send us your site and a buyer question. We'll run it in fresh chats and email you the raw answers.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/contact" className="px-10 py-5 bg-white text-black font-bold rounded-full hover:bg-zinc-200 transition-all hover:scale-105">
-              Secure Your AI Presence
+            <Link to="/#audit" className="q-button">
+              Get a free visibility audit <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link to="/geo-calculator" className="px-10 py-5 bg-transparent border border-white/10 text-white font-medium rounded-full hover:bg-white/5 transition-all flex items-center justify-center gap-2">
-              Run Free Audit <ArrowRight className="w-4 h-4" />
+            <Link to="/contact" className="q-button-secondary">
+              Book a call
             </Link>
           </div>
         </div>

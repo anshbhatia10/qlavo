@@ -1,9 +1,9 @@
-import React, { Suspense, useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import React, { Suspense, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import V2Nav from './components/V2Nav';
+import { AuditModal } from './components/AuditModal';
 import { editorialRoute, marketingRoutes, pageComponent } from './route-pages';
 
 /** Runs inside the resolved boundary, never before a lazy page has mounted. */
@@ -29,24 +29,16 @@ const RouteScroll = () => {
 };
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-  const bare = pathname.replace(/\/+$/, '') === '/v2';
   return (
-    <div className="min-h-screen flex flex-col antialiased selection:bg-white selection:text-black">
+    <div className="min-h-screen flex flex-col antialiased">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      {!bare && <Navbar scrolled={scrolled} />}
-      {bare && <V2Nav />}
+      <Navbar />
       <main id="main-content" tabIndex={-1} className={`flex-grow${editorialRoute(pathname) ? ' q-editorial' : ''}`}>
         {children}
       </main>
-      {!bare && <Footer />}
+      <Footer />
+      <AuditModal />
     </div>
   );
 };
@@ -57,13 +49,24 @@ export const AppRoutes: React.FC = () => (
     <Routes>
       {marketingRoutes.map(([path, name]) => {
         const Page = pageComponent(name);
-        return <Route key={path} path={path} element={
-          <Suspense fallback={<div className="q-container q-section" role="status">Loading page…</div>}>
-            <Page />
-            <RouteScroll />
-          </Suspense>
-        } />;
+        return (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <Suspense fallback={<div className="q-container q-section" role="status">Loading page…</div>}>
+                <Page />
+                <RouteScroll />
+              </Suspense>
+            }
+          />
+        );
       })}
+      {/* Retired redundant routes redirect cleanly to their unified destinations */}
+      <Route path="/ai-visibility" element={<Navigate to="/#process" replace />} />
+      <Route path="/ai-visibility/*" element={<Navigate to="/#process" replace />} />
+      <Route path="/geo-calculator" element={<Navigate to="/#audit" replace />} />
+      <Route path="/geo-calculator/*" element={<Navigate to="/#audit" replace />} />
     </Routes>
   </Layout>
 );
@@ -75,4 +78,5 @@ const App: React.FC = () => (
     </BrowserRouter>
   </HelmetProvider>
 );
+
 export default App;

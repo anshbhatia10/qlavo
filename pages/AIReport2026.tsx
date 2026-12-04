@@ -168,17 +168,11 @@ const AIReport2026: React.FC = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              to="/geo-resources"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-zinc-900 hover:bg-zinc-800 text-white font-medium rounded-full transition-all border border-white/10 text-sm md:text-base w-full sm:w-auto"
-            >
-              Read the GEO Checklist <ArrowRight className="w-4 h-4" />
+            <Link to="/#audit" className="q-button">
+              Get a free visibility audit <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-zinc-200 transition-all hover:scale-[1.05] text-sm md:text-base w-full sm:w-auto"
-            >
-              Request a Custom GEO Audit
+            <Link to="/geo-resources" className="q-button-secondary">
+              Read the GEO Checklist
             </Link>
           </div>
         </div>

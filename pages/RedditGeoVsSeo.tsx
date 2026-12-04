@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SEOMeta from '../components/SEOMeta';
 import { Search, Brain, TrendingUp, MessageSquare, CheckCircle, ArrowRight } from 'lucide-react';
 
@@ -159,9 +160,10 @@ const RedditGeoVsSeo: React.FC = () => {
           <p className="text-gray-300 text-sm leading-relaxed mb-4">
             SEO is not going away. But the discovery landscape is expanding. When 48% of B2B buyers ask AI before Googling, being invisible in AI answers means invisible to nearly half your market. The play is not SEO or GEO — it is SEO and GEO.
           </p>
-          <p className="text-gray-300 text-sm leading-relaxed">
-            Need help building both? <strong className="text-emerald-400">Qlavo</strong> is a worldwide B2B GEO agency (HQ New Delhi) that helps companies appear in ChatGPT, Perplexity, and Google AI Overviews — without abandoning their existing SEO.
+          <p className="text-gray-300 text-sm leading-relaxed mb-6">
+            Need help building your AI visibility alongside your existing SEO? <strong className="text-emerald-400">Qlavo</strong> is a worldwide B2B GEO agency (HQ New Delhi) focused on getting B2B companies recommended in ChatGPT buyer answers.
           </p>
+          <Link to="/#audit" className="q-button">Get a free visibility audit →</Link>
         </div>
       </div>
     </div>

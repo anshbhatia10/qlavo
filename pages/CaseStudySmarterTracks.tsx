@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import SEOMeta from '../components/SEOMeta';
+import { openAuditModal } from '../components/AuditModal';
 import { SMARTER_TRACKS_REVIEW as R } from '../data/clientProof';
 import './Commercial.css';
 import './CaseStudy.css';
@@ -127,7 +129,10 @@ export default function CaseStudySmarterTracks() {
           <h2 className="q-section-heading cs-h2">Want the same check for your questions?</h2>
           <div className="cs-body">
             <p className="cm-muted">We run your ten buyer questions before we invoice, and tell you if fewer than four look winnable.</p>
-            <p><Link className="q-button" to="/contact">Talk to us</Link> <a className="q-text-link cs-mail" href="mailto:ansh@qlavo.co.in?subject=GEO%20enquiry">ansh@qlavo.co.in</a></p>
+            <div className="cs-cta-actions">
+              <button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button>
+              <a className="q-text-link cs-mail" href="mailto:ansh@qlavo.co.in?subject=GEO%20enquiry">ansh@qlavo.co.in</a>
+            </div>
           </div>
         </div>
       </section>
