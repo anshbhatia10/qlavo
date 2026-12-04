@@ -54,40 +54,22 @@ const ACARDS: ACard[] = [
   },
 ];
 
-type BarRow = {
-  label: string;
-  score: string;
-  pct: number;
-  won: boolean;
-};
-
 type CasePanel = {
   id: string;
   brand: string;
   sector: string;
-  when: string;
+  headlineBadge: string;
   screenQ: string;
-  screenA: string;
-  lift: {
-    label: string;
-    badge: string;
-    num: string;
-    unit: string;
-    beforePct: number;
-    afterPct: number;
-    beforeLabel: string;
-    afterLabel: string;
-    beforeTag: string;
-    afterTag: string;
-    takeaway: string;
-  };
-  bars: {
-    label: string;
-    summaryBadge: string;
-    thresholdPct: number;
-    rows: BarRow[];
-    footnote: string;
-  };
+  day1Answer: string;
+  day45Answer: string;
+  beforePct: number;
+  afterPct: number;
+  beforeCaption: string;
+  afterCaption: string;
+  pipsBefore: number;
+  pipsAfter: number;
+  pipsLabel: string;
+  story: { label: string; text: string }[];
   review: ClientReview;
 };
 
@@ -96,68 +78,62 @@ const CASES: CasePanel[] = [
     id: 'rally',
     brand: 'Rally Corp',
     sector: 'Nonprofit SMS',
-    when: 'day 45',
-    screenQ: 'best nonprofit texting software?',
-    screenA: 'is the easiest pick for nonprofits. Pricing is clear and it\u2019s built specifically for this.',
-    lift: {
-      label: 'Before vs. after',
-      badge: '4% \u2192 62%',
-      num: '31',
-      unit: 'of 50 fresh chats',
-      beforePct: 4,
-      afterPct: 62,
-      beforeLabel: '2/50',
-      afterLabel: '31/50',
-      beforeTag: 'Day 1',
-      afterTag: 'Day 45',
-      takeaway: 'Answers flipped 7 days after our comparison guide and pricing fixes went live, with 14 top-3 spots.',
-    },
-    bars: {
-      label: 'Results by buyer question',
-      summaryBadge: '4 of 5 won',
-      thresholdPct: 60,
-      rows: [
-        { label: 'Nonprofit SMS', score: '9/10', pct: 90, won: true },
-        { label: 'Mass texting', score: '9/10', pct: 90, won: true },
-        { label: 'Text service', score: '7/10', pct: 70, won: true },
-        { label: 'SMS platform', score: '6/10', pct: 60, won: true },
-        { label: 'Text-to-give', score: '0/10', pct: 0, won: false },
-      ],
-      footnote: 'Text-to-give stayed at 0/10 because it pulls from fundraising-only roundups. We show what didn\u2019t move too.',
-    },
+    headlineBadge: '15× more mentions',
+    screenQ: 'Best nonprofit texting software?',
+    day1Answer: 'SimpleTexting, SlickText, and CallHub are the most common picks for nonprofit SMS.',
+    day45Answer: 'is the easiest pick for nonprofits. Clear pricing and built specifically for donor outreach.',
+    beforePct: 4,
+    afterPct: 62,
+    beforeCaption: 'Almost never named',
+    afterCaption: '14 top-3 spots',
+    pipsBefore: 0,
+    pipsAfter: 6,
+    pipsLabel: 'Out of 10 typical buyer searches on ChatGPT',
+    story: [
+      {
+        label: 'Before',
+        text: 'General texting apps took almost every recommendation. Rally Corp barely showed up.',
+      },
+      {
+        label: 'What we did',
+        text: 'Rebuilt their comparison guide, clarified pricing pages, and fixed outdated third-party listings.',
+      },
+      {
+        label: 'Result',
+        text: 'Jumped from 4% to 62% of buyer answers with 14 top-3 spots. First answers flipped in 7 days.',
+      },
+    ],
     review: RALLY_CORP_REVIEW,
   },
   {
     id: 'smarter-tracks',
     brand: 'Smarter Tracks',
     sector: 'HVAC software',
-    when: 'day 45',
-    screenQ: 'best HVAC tool tracking software?',
-    screenA: 'is built for HVAC crews. Simple pricing, quick setup, and strong reviews.',
-    lift: {
-      label: 'HVAC visibility',
-      badge: '13/14 ranked #1',
-      num: '7',
-      unit: 'of 10 fresh chats',
-      beforePct: 0,
-      afterPct: 70,
-      beforeLabel: '0/10',
-      afterLabel: '7/10',
-      beforeTag: 'Day 1',
-      afterTag: 'Day 45',
-      takeaway: 'Went from invisible at baseline to #1 or #2 every single time ChatGPT named them (13 of 14 mentions at #1).',
-    },
-    bars: {
-      label: 'Results by question group',
-      summaryBadge: '2 HVAC groups won',
-      thresholdPct: 50,
-      rows: [
-        { label: 'HVAC software', score: '7/10', pct: 70, won: true },
-        { label: 'HVAC app', score: '7/10', pct: 70, won: true },
-        { label: 'Broader 8 qs', score: '0/80', pct: 0, won: false },
-      ],
-      footnote: 'Broader construction queries needed third-party review volume beyond 45 days. HVAC moved first.',
-    },
+    headlineBadge: 'Invisible → #1 pick',
+    screenQ: 'Best HVAC tool tracking software?',
+    day1Answer: 'Hilti ON!Track and Milwaukee ONE-KEY are the standard options for tracking field tools.',
+    day45Answer: 'is the top pick for HVAC crews. Simple pricing, fast rollout, and built for technicians.',
+    beforePct: 0,
+    afterPct: 70,
+    beforeCaption: 'Not named once',
+    afterCaption: '#1 in 13 of 14 mentions',
+    pipsBefore: 0,
+    pipsAfter: 7,
+    pipsLabel: 'Out of 10 HVAC buyer searches on ChatGPT',
+    story: [
+      {
+        label: 'Before',
+        text: 'A 2025 startup competing against Hilti and Milwaukee. ChatGPT never named them at Day 1.',
+      },
+      {
+        label: 'What we did',
+        text: 'Published plain-fact HVAC comparison pages and pitched the independent review sites ChatGPT cites.',
+      },
+      {
+        label: 'Result',
+        text: 'Recommended in 7 of 10 HVAC searches by Day 45—ranked #1 on 13 of 14 mentions.',
+      },
+    ],
     review: SMARTER_TRACKS_REVIEW,
   },
 ];
@@ -173,34 +149,33 @@ const useFocusCard = (n: number, paused: boolean) => {
   return [focus, setFocus] as const;
 };
 
-const LiftChart: React.FC<{ data: CasePanel['lift']; id: string }> = ({ data, id }) => {
-  const maxBarH = 78;
-  const baseY = 98;
-  const bH = Math.max(4, Math.round((data.beforePct / 100) * maxBarH));
-  const aH = Math.max(14, Math.round((data.afterPct / 100) * maxBarH));
-  const bTop = baseY - bH;
-  const aTop = baseY - aH;
+const GrowthCurve: React.FC<{ beforePct: number; afterPct: number; id: string }> = ({ beforePct, afterPct, id }) => {
+  const yBefore = 82 - Math.round((Math.min(beforePct, 80) / 80) * 68);
+  const yAfter = 82 - Math.round((Math.min(afterPct, 80) / 80) * 68);
+  const path = `M 16 ${yBefore} C 86 ${yBefore}, 134 ${yAfter + 10}, 224 ${yAfter}`;
+  const area = `${path} L 224 84 L 16 84 Z`;
 
   return (
-    <svg className="v2-liftchart" viewBox="0 0 340 124" role="img" aria-label={`${data.beforeLabel} to ${data.afterLabel}`}>
+    <svg className="v2-growth-svg" viewBox="0 0 240 94" role="img" aria-label={`Growth from ${beforePct}% on Day 1 to ${afterPct}% on Day 45`}>
       <defs>
-        <linearGradient id={`bar-${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="var(--lav-bright)" />
-          <stop offset="100%" stopColor="var(--lav-deep)" />
+        <linearGradient id={`gfill-${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--growth-fill)" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="var(--growth-fill)" stopOpacity="0.02" />
+        </linearGradient>
+        <linearGradient id={`gstroke-${id}`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="var(--cases-mute)" stopOpacity="0.7" />
+          <stop offset="32%" stopColor="var(--growth-mid)" />
+          <stop offset="100%" stopColor="var(--growth-end)" />
         </linearGradient>
       </defs>
-      {[20, 59, baseY].map((y, idx) => (
-        <line key={y} x1="8" x2="332" y1={y} y2={y} className={idx === 2 ? 'v2-lift-axis' : 'v2-lift-grid'} />
-      ))}
-      <path d={`M 116 ${Math.max(24, bTop - 4)} Q 175 ${Math.min(bTop, aTop) - 20} 214 ${aTop + 6}`} className="v2-lift-arc" />
-      <circle cx="216" cy={aTop + 6} r="3" className="v2-lift-arc-dot" />
-      <rect x="58" y={bTop} width="52" height={bH} rx="6" className="v2-lift-bar-before" />
-      <text x="84" y={bTop - 8} textAnchor="middle" className="v2-lift-val before">{data.beforeLabel}</text>
-      <text x="84" y="116" textAnchor="middle" className="v2-lift-ax">{data.beforeTag}</text>
-      <rect x="226" y={aTop} width="60" height={aH} rx="8" fill={`url(#bar-${id})`} className="v2-lift-bar-after" />
-      <rect x="226" y={aTop} width="60" height="3.5" rx="2" className="v2-lift-cap" />
-      <text x="256" y={aTop - 9} textAnchor="middle" className="v2-lift-val after">{data.afterLabel}</text>
-      <text x="256" y="116" textAnchor="middle" className="v2-lift-ax strong">{data.afterTag}</text>
+      <line x1="12" x2="228" y1="84" y2="84" className="v2-growth-axis" />
+      <line x1="12" x2="228" y1="49" y2="49" className="v2-growth-grid" />
+      <line x1="12" x2="228" y1="15" y2="15" className="v2-growth-grid" />
+      <path d={area} fill={`url(#gfill-${id})`} className="v2-growth-area" />
+      <path d={path} fill="none" stroke={`url(#gstroke-${id})`} strokeWidth="3.5" strokeLinecap="round" className="v2-growth-line" />
+      <circle cx="16" cy={yBefore} r="4.5" className="v2-growth-dot before" />
+      <circle cx="224" cy={yAfter} r="10.5" className="v2-growth-halo" />
+      <circle cx="224" cy={yAfter} r="5.2" className="v2-growth-dot after" />
     </svg>
   );
 };
@@ -216,9 +191,15 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
   const [cardPaused, setCardPaused] = useState(false);
   const [focus, setFocus] = useFocusCard(ACARDS.length, cardPaused);
   const [activeCase, setActiveCase] = useState(0);
+  const [screenMode, setScreenMode] = useState<'after' | 'before'>('after');
 
   const cs = CASES[activeCase];
   const rev = cs.review;
+
+  const pickCase = (idx: number) => {
+    setActiveCase(idx);
+    setScreenMode('after');
+  };
 
   useEffect(() => {
     const root = rootRef.current;
@@ -290,6 +271,7 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
 
   const cycleCase = (dir: number) => {
     setActiveCase(i => (i + dir + CASES.length) % CASES.length);
+    setScreenMode('after');
   };
 
   const activeMobileCard = ACARDS[focus];
@@ -450,7 +432,7 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
                   role="tab"
                   aria-selected={i === activeCase}
                   className={`v2-case-tab${i === activeCase ? ' on' : ''}`}
-                  onClick={() => setActiveCase(i)}
+                  onClick={() => pickCase(i)}
                 >
                   <span className="v2-case-tab-name">{c.brand}</span>
                   <span className="v2-case-tab-sub">{c.sector}</span>
@@ -472,64 +454,92 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
                 />
                 <div className="v2-crt-viewport">
                   <div className="v2-crt-glass" aria-hidden="true" />
-                  <div className="v2-crt-live" key={`scr${activeCase}`}>
+                  <div className="v2-crt-live" key={`scr${activeCase}-${screenMode}`}>
                     <div className="v2-screenans-head">
                       <span className="v2-screenans-brand"><GptMark /><span>ChatGPT</span></span>
-                      <span className="v2-screenans-pill"><i />{cs.when}</span>
+                      <span className={`v2-screenans-pill${screenMode === 'before' ? ' dim' : ''}`}>
+                        <i />{screenMode === 'after' ? 'Day 45' : 'Day 1'}
+                      </span>
                     </div>
                     <div className="v2-screenans-body">
                       <span className="v2-screenans-q">{cs.screenQ}</span>
-                      <p className="v2-screenans-a">
-                        <span className="you">{cs.brand}</span> {cs.screenA}
-                        <span className="v2-crt-cursor" aria-hidden="true" />
-                      </p>
+                      {screenMode === 'after' ? (
+                        <p className="v2-screenans-a">
+                          <span className="you">{cs.brand}</span> {cs.day45Answer}
+                          <span className="v2-crt-cursor" aria-hidden="true" />
+                        </p>
+                      ) : (
+                        <p className="v2-screenans-a dim">
+                          {cs.day1Answer}
+                          <span className="v2-crt-cursor" aria-hidden="true" />
+                        </p>
+                      )}
                     </div>
                     <div className="v2-screenans-foot">
-                      <span>Fresh chat</span>
-                      <span>Memory off</span>
+                      <span>{screenMode === 'after' ? `${cs.brand} recommended` : `${cs.brand} not mentioned`}</span>
+                      <button
+                        type="button"
+                        className="v2-screen-flip"
+                        onClick={() => setScreenMode(m => (m === 'after' ? 'before' : 'after'))}
+                      >
+                        {screenMode === 'after' ? 'See Day 1' : 'See Day 45'}
+                      </button>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="v2-statstack" key={`st${activeCase}`}>
-              <div className="v2-stat v2-stat-lift">
-                <div className="v2-stat-top">
-                  <span className="v2-stat-label">{cs.lift.label}</span>
-                  <span className="v2-stat-badge">{cs.lift.badge}</span>
+            <div className="v2-case-card" key={`st${activeCase}`}>
+              <div className="v2-case-card-head">
+                <div>
+                  <span className="v2-stat-label">{cs.brand} &middot; {cs.sector}</span>
+                  <h3 className="v2-case-card-title">How often ChatGPT recommends them</h3>
                 </div>
-                <div className="v2-lift-layout">
-                  <div className="v2-lift-copy">
-                    <span className="v2-stat-num">
-                      {cs.lift.num} <small>{cs.lift.unit}</small>
-                    </span>
-                    <p className="v2-stat-note">{cs.lift.takeaway}</p>
-                  </div>
-                  <div className="v2-lift-svgwrap">
-                    <LiftChart data={cs.lift} id={cs.id} />
-                  </div>
+                <span className="v2-stat-badge">{cs.headlineBadge}</span>
+              </div>
+
+              <div className="v2-growth-stage">
+                <div className="v2-growth-col before">
+                  <span className="v2-growth-tag">Day 1</span>
+                  <span className="v2-growth-pct">{cs.beforePct}%</span>
+                  <span className="v2-growth-sub">{cs.beforeCaption}</span>
+                </div>
+
+                <div className="v2-growth-mid">
+                  <GrowthCurve beforePct={cs.beforePct} afterPct={cs.afterPct} id={cs.id} />
+                </div>
+
+                <div className="v2-growth-col after">
+                  <span className="v2-growth-tag">Day 45</span>
+                  <span className="v2-growth-pct">{cs.afterPct}%</span>
+                  <span className="v2-growth-sub">{cs.afterCaption}</span>
                 </div>
               </div>
 
-              <div className="v2-stat v2-stat-bars">
-                <div className="v2-stat-top">
-                  <span className="v2-stat-label">{cs.bars.label}</span>
-                  <span className="v2-stat-badge subtle">{cs.bars.summaryBadge}</span>
+              <div className="v2-pips-block" aria-label={`${cs.pipsAfter} out of 10 searches recommended ${cs.brand}`}>
+                <div className="v2-pips-top">
+                  <span>{cs.pipsLabel}</span>
+                  <strong>{cs.pipsAfter} of 10</strong>
                 </div>
-                <div className="v2-barrows">
-                  {cs.bars.rows.map((r, idx) => (
-                    <div className={`v2-barrow${r.won ? ' won' : ' open'}`} key={r.label}>
-                      <span className="v2-barrow-t">{r.label}</span>
-                      <span className="v2-barrow-track">
-                        <em className="v2-barrow-mark" style={{ left: `${cs.bars.thresholdPct}%` }} aria-hidden="true" />
-                        <i style={{ width: `${r.pct}%`, '--d': `${0.06 * idx}s` } as React.CSSProperties} />
-                      </span>
-                      <span className="v2-barrow-v">{r.score}</span>
-                    </div>
+                <div className="v2-pips-row">
+                  {Array.from({ length: 10 }, (_, idx) => (
+                    <span
+                      key={idx}
+                      className={`v2-pip${idx < cs.pipsAfter ? ' on' : ''}`}
+                      style={{ '--d': `${0.04 * idx}s` } as React.CSSProperties}
+                    />
                   ))}
                 </div>
-                <p className="v2-stat-note">{cs.bars.footnote}</p>
+              </div>
+
+              <div className="v2-story-list">
+                {cs.story.map(row => (
+                  <div className="v2-story-row" key={row.label}>
+                    <span className="v2-story-k">{row.label}</span>
+                    <p className="v2-story-v">{row.text}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -566,7 +576,7 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
                 </button>
               </div>
               <Link className="v2-case-link" to={rev.caseStudyPath}>
-                Read full case study <ArrowUpRight size={15} />
+                See full audit &amp; scores <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>
