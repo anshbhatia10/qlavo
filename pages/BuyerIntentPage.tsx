@@ -62,6 +62,9 @@ export default function BuyerIntentPage({ data }: { data: BuyerIntentData }) {
         <h2 className="q-section-heading">See what ChatGPT says now.</h2>
         <p>Send your site and one buyer question. We’ll run a small check and send the raw answer back, so you can judge the work from evidence rather than a pitch.</p>
         <div className="cm-actions"><button type="button" className="q-button" onClick={() => openAuditModal()}>Get a free visibility audit <ArrowRight size={15} /></button><BookCallButton size={16} /></div>
+        <div className="cm-actions" style={{ marginTop: 20 }}>
+          {[['/chatgpt-visibility-audit', 'ChatGPT visibility audit'], ['/chatgpt-visibility-for-startups', 'Startup visibility'], ['/get-cited-in-chatgpt', 'Get cited in ChatGPT'], ['/get-recommended-by-chatgpt', 'Get recommended by ChatGPT'], ['/blog/top-geo-agencies-b2b-2026', 'GEO agencies compared']].filter(([href]) => href !== data.path).map(([href, label]) => <Link key={href} className="q-text-link" to={href}>{label}</Link>)}
+        </div>
       </section>
     </div>
   );

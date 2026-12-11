@@ -69,7 +69,7 @@ export default function HireGEOAgency() {
             <div><dt>Ongoing support</dt><dd>Re-run the questions every month and adjust around what moves.</dd></div>
           </dl>
           <p className="cm-note">One monthly plan, scoped and agreed in writing, cancel any time. Ten buyer questions agreed in writing and re-run every month. The fee is quoted and the scope agreed before work starts. We do not guarantee rankings or citations.</p>
-          <Link className="q-text-link cm-founder-link" to="/terms">Exact terms</Link>
+          <div className="cm-actions"><Link className="q-text-link cm-founder-link" to="/terms">Exact terms</Link><Link className="q-text-link cm-founder-link" to="/chatgpt-visibility-audit">What the visibility audit includes</Link></div>
         </div>
       </section>
       <section className="q-container q-section q-rule cm-split">
