@@ -23,6 +23,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 const CLIENTS: Record<string, { company: string; name: string; role: string }> = {
   'smarter-tracks': { company: 'Smarter Tracks', name: 'Brock Coburn', role: 'Founder' },
   'rally-corp': { company: 'Rally Corp', name: 'James Martin', role: 'CEO' },
+  'workast': { company: 'Workast', name: 'Guillermo Gette', role: 'Co-Founder & CEO' },
 };
 
 const HEADLINE_MAX = 140;
