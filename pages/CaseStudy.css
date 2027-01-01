@@ -99,3 +99,33 @@
   .cs-questions li { flex-wrap: wrap; gap: 6px 12px; }
   .cs-quote { padding: 22px; }
 }
+
+/* Gleantap: dated timeline and before/after table */
+.cs-timeline { list-style: none; padding: 0; margin: 0; max-width: 740px; position: relative; }
+.cs-timeline::before {
+  content: ''; position: absolute; left: 5px; top: 10px; bottom: 34px; width: 2px;
+  background: linear-gradient(to bottom, var(--line), var(--lav));
+}
+.cs-timeline li {
+  position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px;
+  padding: 0 0 30px 34px; align-items: baseline;
+}
+.cs-timeline li:last-child { padding-bottom: 0; }
+.cs-timeline li::before {
+  content: ''; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--card); border: 2px solid var(--lav); box-sizing: border-box;
+}
+.cs-timeline li:last-child::before { background: var(--lav); }
+.cs-timeline strong { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 500; line-height: 1.2; color: var(--bone); }
+.cs-timeline li:last-child strong { color: var(--lav); }
+.cs-timeline span { display: block; margin-top: 4px; font-size: 13px; color: var(--mute); }
+.cs-timeline p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--bone); }
+.cs-table-ba { min-width: 0; }
+.cs-table-ba td, .cs-table-ba thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+.cs-table-ba tbody th { font-weight: 450; line-height: 1.45; }
+.cs-table-ba td:last-child { padding-right: 0; color: var(--bone); }
+.cs-table-ba tbody tr:last-child th { font-weight: 600; }
+.cs-table-ba tbody tr:last-child td:last-child { color: var(--lav); }
+@media (max-width: 600px) {
+  .cs-timeline li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 26px; }
+}

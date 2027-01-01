@@ -51,6 +51,7 @@ export const PRERENDER_ROUTES = [
   '/review',
   '/case-studies/smarter-tracks',
   '/case-studies/rally-corp',
+  '/case-studies/gleantap',
   '/v2',
 ];
 

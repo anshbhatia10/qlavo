@@ -28,6 +28,7 @@ const Footer: React.FC = () => (
           <Link to="/get-cited-in-chatgpt">Get cited in ChatGPT</Link>
           <Link to="/get-recommended-by-chatgpt">Get recommended by ChatGPT</Link>
           <Link to="/#results">Client results</Link>
+          <Link to="/case-studies/gleantap">Gleantap case study</Link>
           <Link to="/case-studies/rally-corp">Rally Corp case study</Link>
           <Link to="/case-studies/smarter-tracks">Smarter Tracks case study</Link>
           <Link to="/partners">For agencies</Link>

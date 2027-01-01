@@ -50,7 +50,7 @@ export default function BuyerIntentPage({ data }: { data: BuyerIntentData }) {
         <div>
           <dl className="cm-scope-inputs">{data.rows.map((row) => <div key={row.term}><dt>{row.term}</dt><dd>{row.detail}</dd></div>)}</dl>
           <p className="cm-note">The scope and fee are agreed in writing before work starts. We do not guarantee rankings, citations, recommendations, or leads.</p>
-          <div className="cm-actions" style={{ marginTop: 22 }}><Link className="q-text-link" to="/case-studies/rally-corp">Rally Corp case study</Link><Link className="q-text-link" to="/case-studies/smarter-tracks">Smarter Tracks case study</Link><Link className="q-text-link" to="/sample-deliverable">Sample deliverable</Link></div>
+          <div className="cm-actions" style={{ marginTop: 22 }}><Link className="q-text-link" to="/case-studies/gleantap">Gleantap case study</Link><Link className="q-text-link" to="/case-studies/rally-corp">Rally Corp case study</Link><Link className="q-text-link" to="/case-studies/smarter-tracks">Smarter Tracks case study</Link><Link className="q-text-link" to="/sample-deliverable">Sample deliverable</Link></div>
         </div>
       </section>
       <section className="q-container q-section q-rule cm-split">

@@ -70,10 +70,53 @@ type CasePanel = {
   pipsAfter: number;
   pipsLabel: string;
   story: { label: string; text: string }[];
-  review: ClientReview;
+  /** Stage labels. Defaults are Day 1 and Day 45. */
+  startLabel?: string;
+  endLabel?: string;
+  /** A client review when one has been submitted, otherwise a plain statement of how the result was checked. */
+  review?: ClientReview;
+  proof?: { line: string; meta: string };
+  caseStudyPath: string;
 };
 
 const CASES: CasePanel[] = [
+  {
+    id: 'gleantap',
+    brand: 'Gleantap',
+    sector: 'Venue CRM',
+    headlineBadge: 'Our fastest result yet',
+    startLabel: 'Before',
+    endLabel: 'Day 14',
+    screenQ: 'Best CRM for a multi-location venue?',
+    day1Answer: 'My top recommendation would be ROLLER, with CenterEdge as a very close alternative.',
+    day45Answer: 'My top CRM recommendation. Best for multi-location FECs\u2026',
+    beforePct: 6,
+    afterPct: 96,
+    beforeCaption: '3 of 50 answers',
+    afterCaption: '48 of 50 answers',
+    pipsBefore: 0,
+    pipsAfter: 10,
+    pipsLabel: 'Out of 10 chats on the multi-location CRM question',
+    story: [
+      {
+        label: 'Before',
+        text: 'ChatGPT kept sending trampoline parks and arcades to ROLLER and CenterEdge.',
+      },
+      {
+        label: 'What we did',
+        text: 'Wrote five pages, one for each buyer question, and checked every claim against its source.',
+      },
+      {
+        label: 'Result',
+        text: 'All five buyer questions won, 14 days after work began on the pages.',
+      },
+    ],
+    proof: {
+      line: 'The final 50 chats ran live on a video call with Gleantap\u2019s CEO.',
+      meta: '28 December 2026. Every answer saved and sent to the client.',
+    },
+    caseStudyPath: '/case-studies/gleantap',
+  },
   {
     id: 'rally',
     brand: 'Rally Corp',
@@ -104,6 +147,7 @@ const CASES: CasePanel[] = [
       },
     ],
     review: RALLY_CORP_REVIEW,
+    caseStudyPath: RALLY_CORP_REVIEW.caseStudyPath,
   },
   {
     id: 'smarter-tracks',
@@ -135,6 +179,7 @@ const CASES: CasePanel[] = [
       },
     ],
     review: SMARTER_TRACKS_REVIEW,
+    caseStudyPath: SMARTER_TRACKS_REVIEW.caseStudyPath,
   },
 ];
 
@@ -149,14 +194,14 @@ const useFocusCard = (n: number, paused: boolean) => {
   return [focus, setFocus] as const;
 };
 
-const GrowthCurve: React.FC<{ beforePct: number; afterPct: number; id: string }> = ({ beforePct, afterPct, id }) => {
+const GrowthCurve: React.FC<{ beforePct: number; afterPct: number; id: string; start: string; end: string }> = ({ beforePct, afterPct, id, start, end }) => {
   const yBefore = 82 - Math.round((Math.min(beforePct, 80) / 80) * 68);
   const yAfter = 82 - Math.round((Math.min(afterPct, 80) / 80) * 68);
   const path = `M 16 ${yBefore} C 86 ${yBefore}, 134 ${yAfter + 10}, 224 ${yAfter}`;
   const area = `${path} L 224 84 L 16 84 Z`;
 
   return (
-    <svg className="v2-growth-svg" viewBox="0 0 240 94" role="img" aria-label={`Growth from ${beforePct}% on Day 1 to ${afterPct}% on Day 45`}>
+    <svg className="v2-growth-svg" viewBox="0 0 240 94" role="img" aria-label={`Growth from ${beforePct}% (${start}) to ${afterPct}% (${end})`}>
       <defs>
         <linearGradient id={`gfill-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="var(--growth-fill)" stopOpacity="0.4" />
@@ -195,6 +240,8 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
 
   const cs = CASES[activeCase];
   const rev = cs.review;
+  const startLabel = cs.startLabel ?? 'Day 1';
+  const endLabel = cs.endLabel ?? 'Day 45';
 
   const pickCase = (idx: number) => {
     setActiveCase(idx);
@@ -419,8 +466,8 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
             <div className="v2-cases-titleblock">
               <span className="v2-tag v2-tag-lav">Real client results</span>
               <h2 className="v2-cases-h" key={`h${activeCase}`}>
-                Day 1, <span className="v2-gpt-inline"><GptMark /> ChatGPT</span> picked rivals.<br />
-                Day 45, it named <em>{cs.brand}.</em>
+                {startLabel}, <span className="v2-gpt-inline"><GptMark /> ChatGPT</span> picked rivals.<br />
+                {endLabel}, it named <em>{cs.brand}.</em>
               </h2>
             </div>
 
@@ -458,7 +505,7 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
                     <div className="v2-screenans-head">
                       <span className="v2-screenans-brand"><GptMark /><span>ChatGPT</span></span>
                       <span className={`v2-screenans-pill${screenMode === 'before' ? ' dim' : ''}`}>
-                        <i />{screenMode === 'after' ? 'Day 45' : 'Day 1'}
+                        <i />{screenMode === 'after' ? endLabel : startLabel}
                       </span>
                     </div>
                     <div className="v2-screenans-body">
@@ -482,7 +529,7 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
                         className="v2-screen-flip"
                         onClick={() => setScreenMode(m => (m === 'after' ? 'before' : 'after'))}
                       >
-                        {screenMode === 'after' ? 'See Day 1' : 'See Day 45'}
+                        {screenMode === 'after' ? `See ${startLabel.replace('Before', 'before')}` : `See ${endLabel}`}
                       </button>
                     </div>
                   </div>
@@ -501,17 +548,17 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
 
               <div className="v2-growth-stage">
                 <div className="v2-growth-col before">
-                  <span className="v2-growth-tag">Day 1</span>
+                  <span className="v2-growth-tag">{startLabel}</span>
                   <span className="v2-growth-pct">{cs.beforePct}%</span>
                   <span className="v2-growth-sub">{cs.beforeCaption}</span>
                 </div>
 
                 <div className="v2-growth-mid">
-                  <GrowthCurve beforePct={cs.beforePct} afterPct={cs.afterPct} id={cs.id} />
+                  <GrowthCurve beforePct={cs.beforePct} afterPct={cs.afterPct} id={cs.id} start={startLabel} end={endLabel} />
                 </div>
 
                 <div className="v2-growth-col after">
-                  <span className="v2-growth-tag">Day 45</span>
+                  <span className="v2-growth-tag">{endLabel}</span>
                   <span className="v2-growth-pct">{cs.afterPct}%</span>
                   <span className="v2-growth-sub">{cs.afterCaption}</span>
                 </div>
@@ -546,6 +593,7 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
 
           <div className="v2-case-foot" key={`f${activeCase}`}>
             <div className="v2-case-quote-col">
+              {rev ? (<>
               <blockquote className="v2-case-review">
                 &ldquo;{rev.quote}{rev.quote.endsWith('!') || rev.quote.endsWith('.') ? '' : '.'}&rdquo;
                 <span>&mdash; {rev.name}, {rev.role} of {rev.company}</span>
@@ -564,6 +612,9 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
                 </div>
                 <p className="v2-review-meta">Published verbatim from {rev.dateLabel}.</p>
               </details>
+              </>) : (
+                <p className="v2-case-review v2-case-proof">{cs.proof?.line}<span>{cs.proof?.meta}</span></p>
+              )}
             </div>
 
             <div className="v2-case-actions">
@@ -575,8 +626,8 @@ export const HomeContent: React.FC<{ metaPath?: string; noindex?: boolean }> = (
                   <ChevronRight size={16} />
                 </button>
               </div>
-              <Link className="v2-case-link" to={rev.caseStudyPath}>
-                See full audit &amp; scores <ArrowUpRight size={15} />
+              <Link className="v2-case-link" to={cs.caseStudyPath}>
+                {rev ? <>See full audit &amp; scores</> : 'Read the case study'} <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>

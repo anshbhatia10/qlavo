@@ -51,6 +51,7 @@ export const marketingRoutes = [
   ['/review', 'Review'],
   ['/case-studies/smarter-tracks', 'CaseStudySmarterTracks'],
   ['/case-studies/rally-corp', 'CaseStudyRallyCorp'],
+  ['/case-studies/gleantap', 'CaseStudyGleantap'],
   ['/v2', 'V2'],
 ] as const;
 
@@ -74,7 +75,7 @@ export async function preloadRoute(pathname: string): Promise<void> {
 export const editorialRoute = (pathname: string): boolean => ![
   '/', '/about', '/contact', '/partners', '/sample-deliverable', '/v2',
   '/terms', '/privacy', '/refund-policy', '/review',
-  '/case-studies/rally-corp', '/case-studies/smarter-tracks',
+  '/case-studies/rally-corp', '/case-studies/smarter-tracks', '/case-studies/gleantap',
   '/blog', '/geo-resources',
   '/geo-agency-delhi-india', '/hire-geo-agency', '/best-geo-agencies-india',
 ].includes(pathname.replace(/\/+$/, '') || '/');
