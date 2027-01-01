@@ -34,7 +34,7 @@ export default function CaseStudyGleantap() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'Gleantap: from 3 of 50 to 48 of 50 ChatGPT answers in 14 days',
-    datePublished: '2027-01-02',
+    datePublished: '2027-01-01',
     author: { '@type': 'Organization', name: 'Qlavo', url: 'https://qlavo.in' },
     publisher: { '@type': 'Organization', name: 'Qlavo', url: 'https://qlavo.in' },
     about: { '@type': 'Organization', name: 'Gleantap', url: 'https://gleantap.com' },
